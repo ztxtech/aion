@@ -334,8 +334,9 @@ body {
   padding: 2rem 1rem;
 }
 
-.replay .container {
+.guide-body {
   max-width: 46rem;
+  margin: 0 auto;
 }
 
 .replay .quick-start-card,
@@ -358,6 +359,7 @@ body {
 
 .replay table {
   width: 100%;
+  table-layout: fixed;
   font-variant-numeric: tabular-nums;
 }
 
@@ -367,8 +369,12 @@ body {
   border-bottom: 1px solid var(--border-color);
 }
 
-.replay th:not(:first-child),
-.replay td {
+.replay th:first-child {
+  width: 44%;
+}
+
+.replay table th[scope="col"]:not(:first-child),
+.replay table tbody td {
   text-align: center;
   white-space: nowrap;
 }

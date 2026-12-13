@@ -8,8 +8,8 @@ function replayForecast() {
     document.getElementById('actual').textContent = actual;
     document.getElementById('leaked').textContent = second;
     document.getElementById('replay-status').textContent = second === 26
-        ? 'Both methods predict 26 at step 2. Try another value to expose the leak.'
-        : `Step 2 changes from 26 to ${second}. The second method uses future data.`;
+        ? 'Both rules give 24 + 2 = 26 because the hidden value matches the prediction. Try another value to expose the leak.'
+        : `At step 2, the fixed rule gives 24 + 2 = 26. The leaky rule uses the hidden value and gives ${actual} + 2 = ${second}.`;
 }
 
 hiddenValue.addEventListener('input', replayForecast);

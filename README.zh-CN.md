@@ -1,39 +1,74 @@
-# AION · 面向 AI 智能体的时间序列研究工具
+<p align="center">
+  <img src="docs/static/images/aion-banner.gif" alt="AION · 时间序列由历史观测延伸到预测区间" width="100%">
+</p>
 
-**[在线试试预测复测](https://ztxtech.github.io/aion/#replay)** · [快速开始](#快速开始) · [npm](https://www.npmjs.com/package/@ztxtech/aion) · [论文](https://arxiv.org/abs/2605.25045) · [English](README.md)
+<h1 align="center">AION · 时间序列研究框架</h1>
 
-AION 帮智能体排查数据泄漏，用同一批样本比较预测结果，记录哪些假设经得起验证。你常用的智能体决定下一步做什么实验，Orca 负责派发任务和独立审查。
+<p align="center">
+  <a href="README.md">English</a> &nbsp;·&nbsp; <strong>简体中文</strong>
+</p>
 
-## 怎样发现预测代码偷看了未来？
+<p align="center">
+  <a href="#快速开始"><img src="https://img.shields.io/badge/快速开始-7C3AED?style=for-the-badge" alt="快速开始"></a>
+  <a href="#orca-调度"><img src="https://img.shields.io/badge/Orca%20调度-0369A1?style=for-the-badge" alt="Orca 调度"></a>
+  <a href="https://ztxtech.github.io/aion/"><img src="https://img.shields.io/badge/项目主页-0F766E?style=for-the-badge" alt="项目主页"></a>
+  <a href="https://arxiv.org/abs/2605.25045"><img src="https://img.shields.io/badge/arXiv-2605.25045-B31B1B?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="arXiv 2605.25045"></a>
+  <a href="https://www.npmjs.com/package/@ztxtech/aion"><img src="https://img.shields.io/npm/v/@ztxtech/aion?style=for-the-badge&amp;logo=npm&amp;logoColor=white&amp;color=CB3837" alt="npm 版本"></a>
+</p>
 
-两种方法读入同一段历史，都预测明后两天的销量是 **24、26**。其中一种误用了明天的真实销量。只看得分分不出差别，改动这个本应不可见的数再跑一遍，问题就暴露了。
+<p align="center">
+  <a href="package.json"><img src="https://img.shields.io/badge/Node.js-20%2B-417E38?logo=nodedotjs&amp;logoColor=white" alt="Node.js 20+"></a>
+  <a href="https://github.com/yetone/magpie"><img src="https://img.shields.io/badge/Magpie-Hooks-7C3AED" alt="Magpie 项目 Hook"></a>
+  <a href="https://github.com/stablyai/orca"><img src="https://img.shields.io/badge/Orca-Workers-0369A1" alt="Orca 智能体调度"></a>
+  <a href="docs/HOST.md#selecting-a-check"><img src="https://img.shields.io/badge/Checks-11-0F766E" alt="11 类研究检查"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-D97706" alt="MIT 许可证"></a>
+  <a href="https://github.com/ztxtech/aion/commits/Orca/"><img src="https://img.shields.io/github/last-commit/ztxtech/aion/Orca?color=475569" alt="Orca 最近提交"></a>
+  <a href="https://github.com/ztxtech/aion/stargazers"><img src="https://img.shields.io/github/stars/ztxtech/aion?style=social" alt="GitHub 星标"></a>
+</p>
 
-[![把明天的真实销量从 24 改成 25，只有错误方法对后天的预测从 26 变成 27。点击试用交互示例。](docs/static/images/social_preview.png)](https://ztxtech.github.io/aion/#replay)
+**AION** 是面向 AI 智能体的时间序列研究框架。它帮助智能体从研究问题出发，设计实验、核对证据、复查结论。预测时能看到哪些数据？不同方法是否在同一批样本上评估？还有哪些解释没有排除？AION 把这些问题放到实验过程中逐项检查。
 
-可以直接[在网页上拖动滑块](https://ztxtech.github.io/aion/#replay)，也可以在本地运行[调用真实检查函数的示例](example/forecast-replay.mjs)。示例只需 Node.js 20 或更高版本，无需模型和 API 密钥。
+> **[AION 2.0](https://github.com/ztxtech/aion/releases/tag/v2.0.0)** · Magpie 统一管理项目 Hook，主智能体按需选择研究步骤，Orca 调度执行任务和独立审查的智能体。旧版 [OpenCode 插件](https://github.com/ztxtech/aion/tree/master) 保留在 `master` 分支。
 
-```sh
-git clone --depth 1 --branch Orca https://github.com/ztxtech/aion.git
-cd aion
-node example/forecast-replay.mjs
-```
+## AION 如何开展研究
 
-第二种方法会提示 `fixedOriginReplay[1] changed sales`，说明第二步预测变了，值得排查。固定起点预测时，两步都只能用起点当时可见的信息。如果是滚动预测，新观测到达后就可以使用。
+假设把输入窗口从 24 小时延长到 96 小时，回测误差下降了。长窗口可能用上了更有价值的历史信息，也可能只是在构造样本时，恰好跳过了最难预测的头几天。怎么区分这两种情况？
+
+| 研究问题 | 智能体如何用 AION 验证 |
+| --- | --- |
+| 两次回测用的是同一批样本吗？ | 取共同的预测起点，核对缺失值掩码，固定指标和评分程序后重算。 |
+| 还有哪些解释？ | 先并列检验几种假设（BFS），再深入验证最有希望的解释（DFS）。如果遇到反证，就回到上一个分支。 |
+| 别人能复核结论吗？ | 把证据保存在项目记忆里，让两位审查者独立检查同一版本。两边的异议都带到下一轮。 |
+
+---
 
 ## 快速开始
 
-需要 Node.js 20 或更高版本、npm、POSIX Shell，以及支持 `library project` 的 Magpie。如果 Magpie 命令不在 `PATH` 或 macOS 默认应用目录中，用 `MAGPIE_BIN` 指定可执行文件。在项目根目录运行以下命令。
+准备 **Node.js 20+**、npm 和 POSIX Shell。安装支持 `library project` 的 [Magpie](https://github.com/yetone/magpie) 和带命令行工具的 [Orca](https://github.com/stablyai/orca)。用 Orca 打开你的研究项目，在项目根目录执行以下命令。
+
+**接入模型。** 如果智能体已经能正常调用模型，保留现有设置即可。希望用 Magpie 统一管理时，先在 **Providers → Add provider** 接入模型服务，再到 **Agents** 为各智能体选好模型，重新开启会话。AION 初始化不会改动模型配置。
+
+### 1. 用 Magpie 注册项目 Hook
 
 ```sh
 npx @ztxtech/aion init --dry-run
 npx @ztxtech/aion init
 ```
 
-第一条预览将注册的 Hook，不写入项目。第二条默认接入 Codex 和 Claude Code。也可以加 `--agents codex` 或 `--agents claude` 分别接入。重复初始化会补齐缺少的分配，保留已有研究记录、设置、指令和技能。AION 不向 Magpie 安装技能或写入指令。
+第一条只预览，不写入项目。第二条将运行文件安装到 `.aion/runtime/`，在 `.aion/memory/` 建立项目记忆，并向 Magpie 注册四类 Hook。原有指令、技能、设置和研究记录都会保留。默认同时接入 Codex 和 Claude Code。只用其中一个时，给两条命令都加上 `--agents codex` 或 `--agents claude`。
 
-运行文件放在 `.aion/runtime/`，项目记忆放在 `.aion/memory/`。清空 npm 缓存后，Hook 仍能运行。Hook 使用 Node 和项目的绝对路径，移动项目或更换 Node 后请核对 Magpie 分配。遇到预览版 Hook 冲突时，先在 Magpie 处理旧配置。若手动改过运行文件，更新前请另存改动。
+打开 **Magpie → Library → Projects**，选中项目，查看 Hook 分配。若 `magpie` 在 `PATH` 中，也可以执行 `magpie library project hook list "$PWD" --json`。应当看到四个 `aion-…` 条目，分别列出接收事件的宿主。按相同参数再次初始化，预期返回 `added: []`。
 
-### 修改交互模式
+<details>
+<summary>找不到 Magpie，或注册后没有收到事件</summary>
+
+用 `MAGPIE_BIN` 指定可执行文件。macOS 应用的默认路径是 `/Applications/magpie.app/Contents/MacOS/magpie`。设置后可直接运行 `"$MAGPIE_BIN" library project hook list "$PWD" --json`。Magpie 按宿主选择写入 `.codex/hooks.json` 和 `.claude/settings.local.json`。
+
+`verified: true` 表示项目文件与 Magpie 导出结果一致。要确认事件实际触发，请在允许项目 Hook 的宿主里新开会话，查看 `SessionStart` 记录中是否有 `AION` 和当前模式。清空 npm 缓存不影响运行。Hook 使用绝对路径，移动项目或更换 Node 后请核对分配。遇到旧版 Hook 冲突时，先在 Magpie 处理旧条目。手动改过运行文件的，更新前另存改动。
+
+</details>
+
+### 2. 选择交互模式
 
 用户、Agent 和 Harness 都可以在项目根目录执行相同的命令。
 
@@ -47,7 +82,40 @@ npx @ztxtech/aion config mode autonomous
 
 初始化后可以离线运行 `node .aion/runtime/bin/aion.mjs config mode`。如果希望直接使用 `aion config`，先确认没有同名命令，再运行 `npm install -g @ztxtech/aion`。单独使用 `npx` 不会修改全局命令。
 
-### 宿主如何调用
+## Orca 调度
+
+### 3. 选择执行任务的智能体和模型
+
+在 Orca 的主会话里，先确认当前工作区就是刚才初始化的项目，再查看这台机器上已安装的智能体和可选模型。第三条以 Pi 为例，使用其他智能体时将 `pi` 换成第二条返回的 ID。
+
+```sh
+orca worktree current --json
+orca agent installed --environment local --worktree current --json
+orca agent models --agent pi --environment local --worktree current --json
+```
+
+`aion init --agents` 选择**谁接收 Hook**。主智能体派发时再决定**谁执行任务**。例如，你可以在 Codex 里提出问题，让 Pi 独立复核。`agent` 取自 `result.agents[].id`，`model` 取自对应的 `result.models[].id`，`effort` 选该模型支持的 `efforts[].value`。如果模型由 Magpie 提供，保留目录返回的完整前缀。Linux 上把命令中的 `orca` 换成 `orca-ide`。如有需要，可用 `ORCA_CLI_COMMAND` 指定可执行文件路径。
+
+### 4. 请主智能体派发一次独立复核
+
+在同一项目中新开 Codex 或 Claude Code 会话。如果已有回测结果，可以直接这样说。
+
+> 用 AION 比较 24 小时和 96 小时两个输入窗口。先列出两次回测共同的预测起点，再通过 Orca 派一个智能体独立复核数据切分和评分掩码。给我派发编号、缺失信息和证据文件。
+
+Hook 会按需提示检查项，主智能体决定是否派发。手边没有数据集时，也可以按[完整示例](docs/HOST.md#run-one-worker-with-orca)启动一个只读任务，验证调度和结果回传。
+
+| 步骤 | 宿主调用 `.aion/runtime/scripts/index.mjs` | 如何验收 |
+| --- | --- | --- |
+| 派发 | `dispatch(packet, { agent, model, effort })` | 保存 `dispatchId`，核对 `launch` 中的实际配置。 |
+| 跟进 | `status(dispatchId)` | 等待 `executionSucceeded`。启动结果不明确时先查 Orca 历史，避免重复派发。 |
+| 读报告 | `report(dispatchId)` | 查看 `status`、`remaining_gaps`，逐个打开 `evidence` 指向的文件。任务运行成功也可能只拿到部分结果。 |
+| 双审 | `review(tsId, coldId)` | 对需要双审的任务，让两位审查者独立检查同一版本。只有 `allow-stop` 表示通过。 |
+
+执行任务的智能体与主智能体共享当前工作区。派发回执保存在 `.aion/memory/<dispatchId>.json`，事件记录见 `.aion/trace.md`。
+
+## 研究流程
+
+### 项目 Hook
 
 | 事件 | AION 的行为 |
 | --- | --- |
@@ -72,6 +140,25 @@ const instructions = names.map(name => guide("checks", name));
 
 `init` 会回读 Magpie 导出内容和项目文件。Hook 实际触发取决于宿主权限和信任设置。隔离测试中，Claude Code 在模拟模型响应下触发了四个事件。Codex 对未信任的项目停用了 Hook，受信任状态下的触发仍待验证。识别重放消息需要同一会话内至少有一个稳定的 `turn_id`、`prompt_id` 或 `event_id`。
 
+### 示例 · 预测时偷看了未来数据
+
+过去三天的销量是 **18、20、22**。假设每天多卖 2 件，今天要一次性给出未来两天的预测，结果就是 **24、26**。如果明天的真实销量只有 22 件，今天给出的后天预测应该变吗？
+
+| 后天的预测依据 | 计算 | 预测值 |
+| --- | --- | --- |
+| 今天对明天的预测 | 24 + 2 | **26** |
+| 偷看明天的真实销量 | 22 + 2 | **24** |
+
+可以[拖动滑块试一试](https://ztxtech.github.io/aion/#replay)，也可以运行 [Node.js 示例](example/forecast-replay.mjs)，无需模型和 API 密钥。脚本把明天的真值从 24 改成 25，只有偷看真值的那条路径把后天的预测从 26 改成了 27。
+
+```sh
+git clone --depth 1 --branch Orca https://github.com/ztxtech/aion.git
+cd aion
+node example/forecast-replay.mjs
+```
+
+`fixedOriginReplay[1] changed sales` 指出第二步销量预测发生变化。实际模型还要排查随机性和输入对齐。滚动预测允许在新观测到达后使用它。
+
 ## 验证和参与
 
 在源码仓库运行 `npm test`。安装 Magpie 后还可以运行 `npm run test:magpie`。[验收矩阵](.opencode/evals/regression-matrix.md#74-public-npm-release) 记录了 npm 回装结果，[宿主指南](docs/HOST.md) 列出了 11 类按需检查及使用方法。
@@ -90,28 +177,6 @@ OpenCode 插件和 `aion-ts` 仍保留在 [master 分支](https://github.com/ztx
 **AION** 是一个时间序列 harness — 一个将任务规格、运行时执行与结果评估连接成一个稳定流程的显式控制层，面向下一代时间序列工作负载。
 
 时间序列研究正在超越固定预测 benchmark，转向结合预测、上下文推理、工具使用和结构化决策支持的任务。AION 将这些任务形式化为*任务文件、工作空间与验证接口*的三元组，通过多 agent 调度与分层审查门禁来组织系统。
-
-<p align="center">
-  <a href="#-快速开始"><img src="https://img.shields.io/badge/快速开始-3分钟-blue?style=for-the-badge" alt="Quick Start"></a>
-  <a href="#-组件"><img src="https://img.shields.io/badge/组件-8B5CF6?style=for-the-badge" alt="Components"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/许可证-MIT-yellow?style=for-the-badge" alt="License"></a>
-  <a href="https://arxiv.org/abs/2605.25045"><img src="https://img.shields.io/badge/arXiv-2605.25045-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv"></a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/OpenCode-V2-blue?logo=terminal&logoColor=white" alt="OpenCode">
-  <img src="https://img.shields.io/badge/Python-≥3.10-3776AB?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/多Agent-6个角色-F59E0B?style=flat" alt="Multi-Agent">
-  <img src="https://img.shields.io/badge/协议-8个-06B6D4?style=flat" alt="Protocols">
-  <img src="https://img.shields.io/badge/评测-5道门禁-EC4899?style=flat" alt="Evals">
-  <img src="https://img.shields.io/badge/时间序列-Harness-7C3AED?style=flat" alt="Time Series">
-  <img src="https://img.shields.io/badge/任务分级-L0--L3-FF6B6B?style=flat" alt="Task Levels">
-  <img src="https://img.shields.io/badge/上下文-20K启动预算-06B6D4?style=flat" alt="Context Budget">
-  <img src="https://img.shields.io/badge/版本-1.0.0-111827?style=flat" alt="Version 1.0.0">
-  <a href="https://github.com/ztxtech/aion"><img src="https://img.shields.io/github/stars/ztxtech/aion?style=social" alt="GitHub stars"></a>
-  <img src="https://img.shields.io/github/last-commit/ztxtech/aion?color=orange" alt="Last Commit">
-  <a href="https://deepwiki.com/ztxtech/aion"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
-</p>
 
 ---
 

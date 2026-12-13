@@ -6,7 +6,7 @@
   
   <link rel="canonical" href="https://ztxtech.github.io/aion/">
   <meta name="title" content="AION 2.0.0 | Time Series Research with Orca">
-  <meta name="description" content="Try a two-step forecast replay to spot data leakage, read the AION paper and set up AION 2.0.0 with Magpie project hooks and Orca workers.">
+  <meta name="description" content="Set up AION 2.0.0 with Magpie project hooks and Orca workers, read the paper and explore a synthetic example of forecast leakage.">
   <meta name="keywords" content="AION, time series, forecasting, data leakage, Orca, Magpie, multi-agent research">
   <meta name="author" content="Tianxiang Zhan, Xiaobao Song, Tong Guan, Shirui Pan, Ming Jin">
   <meta name="robots" content="index, follow">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="AION Project">
   <meta property="og:title" content="AION 2.0.0 | Time Series Research with Orca">
-  <meta property="og:description" content="Can a hidden observation change a forecast? Try the replay, read the paper and set up AION with Orca.">
+  <meta property="og:description" content="Set up AION with Magpie and Orca, read the paper and explore a synthetic example of forecast leakage.">
   <meta property="og:url" content="https://ztxtech.github.io/aion/">
   <meta property="og:image" content="https://ztxtech.github.io/aion/static/images/social_preview.png">
   <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
   <meta name="twitter:site" content="@ztxtech">
   <meta name="twitter:creator" content="@ztxtech">
   <meta name="twitter:title" content="AION 2.0.0 | Time Series Research with Orca">
-  <meta name="twitter:description" content="Can a hidden observation change a forecast? Try the replay, read the paper and set up AION with Orca.">
+  <meta name="twitter:description" content="Set up AION with Magpie and Orca, read the paper and explore a synthetic example of forecast leakage.">
   <meta name="twitter:image" content="https://ztxtech.github.io/aion/static/images/social_preview.png">
   <meta name="twitter:image:alt" content="A fixed-origin forecast stays at 26. A method using a hidden observation changes to 27.">
 
@@ -169,7 +169,7 @@
             <div class="column has-text-centered">
               <div class="publication-links">
                 <span class="link-block">
-                  <a href="#replay" class="button is-normal is-rounded is-dark">Try forecast replay</a>
+                  <a href="#setup" class="button is-normal is-rounded is-dark">Set up AION</a>
                 </span>
                 <span class="link-block">
                   <a href="https://arxiv.org/pdf/2605.25045.pdf" target="_blank"
@@ -207,47 +207,44 @@
     </div>
   </section>
 
+  <section class="section" id="setup" aria-labelledby="setup-title">
+    <div class="guide-body">
+      <h2 class="title is-3 has-text-centered" id="setup-title">Set up AION with Magpie and Orca</h2>
+      <div class="quick-start-card content">
+        <p>Install <a href="https://github.com/yetone/magpie">Magpie</a> with project library support and the <a href="https://github.com/stablyai/orca">Orca</a> CLI. You’ll also need Node.js 20+, npm and a POSIX shell.</p>
+        <p>Choose your host. Setup targets both Codex and Claude Code by default. For just one, append <strong>--agents codex</strong> or <strong>--agents claude</strong> to both commands.</p>
+        <p>From your project root, preview the Magpie project hooks, then install them.</p>
+        <pre><code>npx @ztxtech/aion init --dry-run
+npx @ztxtech/aion init</code></pre>
+        <p>Start a new host session in the same project with hooks enabled. Give your host a research question. The host plans the work and Orca runs the workers and reviewers.</p>
+        <p><a href="https://github.com/ztxtech/aion/tree/Orca#quick-start">README quick start</a> · <a href="https://github.com/ztxtech/aion/blob/Orca/docs/HOST.md">Host guide</a> · <a href="https://www.npmjs.com/package/@ztxtech/aion">npm package</a></p>
+      </div>
+      <p class="has-text-centered"><a href="#replay">Explore a forecast leakage example ↓</a></p>
+    </div>
+  </section>
+
   <section class="section replay" id="replay" aria-labelledby="replay-title">
-    <div class="container">
-      <h2 class="title is-3 has-text-centered" id="replay-title">Can a forecast see the future?</h2>
-      <p>At the forecast origin, only <strong>[18, 20, 22]</strong> is visible. Continue the +2 trend for two steps. Both predictions are due before the next observation arrives.</p>
+    <div class="guide-body">
+      <h2 class="title is-3 has-text-centered" id="replay-title">Optional example of forecast leakage</h2>
+      <p>This synthetic example uses simple arithmetic. You see <strong>[18, 20, 22]</strong> and must predict the next two values before either arrives. Adding 2 twice gives <strong>[24, 26]</strong>.</p>
       <div class="quick-start-card">
-        <p>With a hidden value of <strong>24</strong>, both methods predict <strong>[24, 26]</strong>.</p>
+        <p>Both rules predict 24 for step 1. For step 2, the fixed rule adds 2 to its prediction. The leaky rule adds 2 to the actual step 1 value, which is still hidden.</p>
         <div id="replay-control" hidden>
           <label for="hidden-value">Change the first hidden observation</label>
           <input type="range" min="18" max="30" value="25" id="hidden-value">
         </div>
-        <p>First hidden observation <strong id="actual">25</strong></p>
+        <p>Actual value at step 1 <strong id="actual">25</strong></p>
         <table aria-label="Two-step forecast replay">
           <thead><tr><th scope="col">Method</th><th scope="col">Step 1</th><th scope="col">Step 2</th></tr></thead>
           <tbody>
             <tr><th scope="row">Fixed origin</th><td>24</td><td>26</td></tr>
-            <tr><th scope="row">Uses hidden value + 2</th><td>24</td><td id="leaked">27</td></tr>
+            <tr><th scope="row">Leaky</th><td>24</td><td id="leaked">27</td></tr>
           </tbody>
         </table>
-        <p role="status" id="replay-status">Step 2 changes from 26 to 27. The second method uses future data.</p>
+        <p role="status" id="replay-status">At step 2, the fixed rule gives 24 + 2 = 26. The leaky rule uses the hidden value and gives 25 + 2 = 27.</p>
       </div>
-      <p>Exact replay holds every other input fixed. In a deterministic forecast, any change flags sensitivity to the hidden value. A rolling forecast can use that observation once it arrives.</p>
-      <p>Toy example · No backend or model loading · <a href="https://github.com/ztxtech/aion/blob/Orca/example/forecast-replay.mjs">View the JavaScript example</a></p>
-    </div>
-  </section>
-
-  <section class="hero is-small">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Start with AION 2.0.0 and Orca</h2>
-        <div class="columns is-centered">
-          <div class="column is-four-fifths">
-            <div class="quick-start-card content">
-              <p>Use Node.js 20+, npm, a POSIX shell and Magpie with project library support. From your project root, preview the Magpie project hooks, then run the second command to install them.</p>
-              <pre><code>npx @ztxtech/aion init --dry-run
-npx @ztxtech/aion init</code></pre>
-              <p>Choose your host. By default, setup targets both Codex and Claude Code. Add <strong>--agents codex</strong> or <strong>--agents claude</strong> to both commands to select one. Your host directs the research and Orca runs the workers.</p>
-              <p><a href="https://www.npmjs.com/package/@ztxtech/aion">npm package</a> · <a href="https://github.com/ztxtech/aion/blob/Orca/docs/HOST.md">Host guide</a></p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <p>When the hidden value is 24, both rules give 26. Change it to 22 and only the leaky result moves to 24. That reveals the leak here because both predictions were due at the same time. A rolling forecast may use the observation once it arrives.</p>
+      <p><a href="https://github.com/ztxtech/aion/blob/Orca/example/forecast-replay.mjs">View the JavaScript example</a></p>
     </div>
   </section>
 

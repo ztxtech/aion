@@ -1,41 +1,76 @@
-# AION · Time-series research for AI agents
+<p align="center">
+  <img src="docs/static/images/aion-banner.gif" alt="AION · A time series unfolding into a forecast" width="100%">
+</p>
 
-**[Try the forecast replay](https://ztxtech.github.io/aion/#replay)** · [Quick start](#quick-start) · [npm](https://www.npmjs.com/package/@ztxtech/aion) · [Paper](https://arxiv.org/abs/2605.25045) · [简体中文](README.zh-CN.md)
+<h1 align="center">AION · Time-Series Research Harness</h1>
 
-AION helps your agent investigate data leakage, compare forecasts on the same samples and keep a record of which hypotheses survived. Your agent chooses the next experiment. Orca runs the workers and independent reviewers.
+<p align="center">
+  <strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-## Can a forecast see the future?
+<p align="center">
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick%20start-7C3AED?style=for-the-badge" alt="Quick start"></a>
+  <a href="#orca-dispatch"><img src="https://img.shields.io/badge/Orca%20dispatch-0369A1?style=for-the-badge" alt="Orca dispatch"></a>
+  <a href="https://ztxtech.github.io/aion/"><img src="https://img.shields.io/badge/Project%20page-0F766E?style=for-the-badge" alt="Project page"></a>
+  <a href="https://arxiv.org/abs/2605.25045"><img src="https://img.shields.io/badge/arXiv-2605.25045-B31B1B?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="arXiv 2605.25045"></a>
+  <a href="https://www.npmjs.com/package/@ztxtech/aion"><img src="https://img.shields.io/npm/v/@ztxtech/aion?style=for-the-badge&amp;logo=npm&amp;logoColor=white&amp;color=CB3837" alt="npm version"></a>
+</p>
 
-Two methods predict **24, 26** from the same history. One accidentally reads tomorrow's sales. Change that hidden observation from 24 to 25 and run both again. Only the faulty method changes its second prediction.
+<p align="center">
+  <a href="package.json"><img src="https://img.shields.io/badge/Node.js-20%2B-417E38?logo=nodedotjs&amp;logoColor=white" alt="Node.js 20+"></a>
+  <a href="https://github.com/yetone/magpie"><img src="https://img.shields.io/badge/Magpie-Hooks-7C3AED" alt="Magpie hooks"></a>
+  <a href="https://github.com/stablyai/orca"><img src="https://img.shields.io/badge/Orca-Workers-0369A1" alt="Orca workers"></a>
+  <a href="docs/HOST.md#selecting-a-check"><img src="https://img.shields.io/badge/Checks-11-0F766E" alt="11 research checks"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-D97706" alt="MIT license"></a>
+  <a href="https://github.com/ztxtech/aion/commits/Orca/"><img src="https://img.shields.io/github/last-commit/ztxtech/aion/Orca?color=475569" alt="Last commit on Orca"></a>
+  <a href="https://github.com/ztxtech/aion/stargazers"><img src="https://img.shields.io/github/stars/ztxtech/aion?style=social" alt="GitHub stars"></a>
+</p>
 
-[![Changing tomorrow's hidden sales from 24 to 25 moves only the second prediction of the faulty method, from 26 to 27. Try the interactive example.](docs/static/images/social_preview.png)](https://ztxtech.github.io/aion/#replay)
+**AION** helps AI agents investigate time-series questions, run experiments and review the evidence behind a conclusion. What was observable at each forecast origin? Did the models see the same evaluation samples? Which hypotheses still need testing? AION brings these checks into the experiment.
 
-[Move the slider in your browser](https://ztxtech.github.io/aion/#replay) or run the [actual validator](example/forecast-replay.mjs) with just Node.js 20+. No model or API key is needed for the example.
+> **[AION 2.0](https://github.com/ztxtech/aion/releases/tag/v2.0.0)** · Magpie manages project hooks. Your main agent selects the research steps. Orca runs the workers and independent reviewers. The [OpenCode plugin](https://github.com/ztxtech/aion/tree/master) remains on `master`.
 
-```sh
-git clone --depth 1 --branch Orca https://github.com/ztxtech/aion.git
-cd aion
-node example/forecast-replay.mjs
-```
+## How AION works
 
-The second path reports `fixedOriginReplay[1] changed sales`. This is a clue to investigate. At a fixed origin both predictions must use only information available at that instant. A rolling forecast may use the observation after it arrives.
+Suppose a model performs better with 96 hours of history than with 24. The longer window may simply drop the hardest early examples. AION helps your agent check this before it credits the model.
+
+| Research question | What the agent can do with AION |
+| --- | --- |
+| Did the sample change? | Match forecast origins, masks and scoring code. Fix the metric and evaluator before comparing runs. |
+| What else could explain the gain? | Test competing hypotheses side by side (BFS), investigate the most promising one (DFS) and backtrack on conflicting evidence. |
+| Can another researcher verify it? | Save evidence in project memory. Ask two independent reviewers to check the same revision and carry both sets of objections forward. |
+
+---
 
 ## Quick start
 
-From the project root, use Node.js 20 or later, npm, a POSIX shell and a Magpie installation with `library project` support. Set `MAGPIE_BIN` if the executable is outside `PATH` and the default macOS app location.
+Use **Node.js 20+**, npm and a POSIX shell. Install [Magpie](https://github.com/yetone/magpie) with `library project` support and [Orca](https://github.com/stablyai/orca) with its CLI. Open your research project in Orca. Run these commands from that project's root.
+
+**Model access.** If your agents already have working models, keep those settings. To manage them in Magpie, connect a provider under **Providers → Add provider**, then choose each agent's model under **Agents** and start a new session. AION setup leaves model routing unchanged.
+
+### 1. Register project hooks with Magpie
 
 ```sh
 npx @ztxtech/aion init --dry-run
 npx @ztxtech/aion init
 ```
 
-The first command shows the proposed hooks without writing project files. The second targets both Codex and Claude Code. Add `--agents codex` or `--agents claude` to target one at a time. Repeating setup adds missing assignments and keeps existing findings, settings, instructions and skills. AION installs no Magpie skill or instruction.
+The preview writes nothing to the project. The second command installs the runtime in `.aion/runtime/`, creates project memory in `.aion/memory/` and registers four hooks. It preserves existing instructions, skills, settings and research records. Add `--agents codex` or `--agents claude` to both commands to target one host. The default is both.
 
-The project keeps its runtime under `.aion/runtime/` and its working memory under `.aion/memory/`. Clearing the npm cache leaves the hooks usable. They refer to absolute Node and project paths. After moving a project or changing Node, check the assignments in Magpie. Resolve stale preview hooks there before retrying. Save any local runtime edits separately before updating.
+In **Magpie → Library → Projects**, select the project and check its hooks. From a terminal with `magpie` on `PATH`, run `magpie library project hook list "$PWD" --json`. Look for four `aion-…` entries assigned to the selected hosts. Repeating the same setup should return `added: []`.
 
-### Change interaction mode
+<details>
+<summary>Executable paths and registration checks</summary>
 
-Users, agents and harnesses can issue the same commands at the project root.
+Set `MAGPIE_BIN` to the executable if needed. On macOS the app's default path is `/Applications/magpie.app/Contents/MacOS/magpie`. You can run `"$MAGPIE_BIN" library project hook list "$PWD" --json` directly. Magpie writes the selected entries to `.codex/hooks.json` and `.claude/settings.local.json`.
+
+`verified: true` means the project files match the Magpie export. Start a fresh session where the host permits project hooks and look for `AION` and the active mode in `SessionStart`. Clearing the npm cache is safe. The hooks use absolute paths, so check assignments after moving the project or changing Node. Resolve stale assignments in Magpie and save local runtime edits before updating.
+
+</details>
+
+### 2. Choose the interaction mode
+
+You, your agent and the host can use the same commands.
 
 ```sh
 npx @ztxtech/aion config
@@ -47,7 +82,40 @@ npx @ztxtech/aion config mode autonomous
 
 After setup you can run `node .aion/runtime/bin/aion.mjs config mode` offline. For a permanent `aion` command, use `npm install -g @ztxtech/aion` if the name is free, then run `aion config`. Using `npx` alone leaves your global commands unchanged.
 
-### Inside the harness
+## Orca dispatch
+
+### 3. Choose a worker and model
+
+Check that Orca's current worktree is the project you initialized. In the local coordinator session, list the installed agents and inspect one agent's model catalog. This example uses Pi. Replace `pi` with an installed ID if needed.
+
+```sh
+orca worktree current --json
+orca agent installed --environment local --worktree current --json
+orca agent models --agent pi --environment local --worktree current --json
+```
+
+`--agents` in `aion init` chooses **which hosts receive hooks**. At dispatch, the host separately chooses **which worker runs the task**. For example, a Codex session can ask Pi for a second opinion. Use `result.agents[].id`, a matching `result.models[].id` and one of that model's `efforts[].value` strings. Keep the provider prefix if Magpie supplies the model. On Linux use `orca-ide` in place of `orca`. Set `ORCA_CLI_COMMAND` to the executable path if needed.
+
+### 4. Ask the host for an independent check
+
+Start a new Codex or Claude Code session in the same project. For a project with backtest results, try this request.
+
+> Use AION to compare the 24-hour and 96-hour windows. First list the forecast origins shared by both runs. Have an Orca worker independently check the split and scoring masks. Report the dispatch ID, any missing data and the evidence files.
+
+The prompt hook can suggest a check. Your host decides whether to delegate. **[Run a complete example with one Orca worker](docs/HOST.md#run-one-worker-with-orca)** to test the integration without a dataset.
+
+| Step | Host API in `.aion/runtime/scripts/index.mjs` | What to verify |
+| --- | --- | --- |
+| Launch | `dispatch(packet, { agent, model, effort })` | Save `dispatchId` and confirm the chosen settings in `launch`. |
+| Follow | `status(dispatchId)` | Wait for `executionSucceeded`. If launch is uncertain, inspect Orca history before retrying. |
+| Inspect | `report(dispatchId)` | Read `status`, `remaining_gaps` and the files in `evidence`. A worker can report partial results. |
+| Review | `review(tsId, coldId)` | For a reviewed task, pair two distinct critics on the same revision. Only `allow-stop` approves it. |
+
+The worker shares the current worktree. The dispatch receipt lives in `.aion/memory/<dispatchId>.json`. Follow the event history in `.aion/trace.md`.
+
+## Research workflow
+
+### Project hooks
 
 | Event | Behavior |
 | --- | --- |
@@ -72,6 +140,25 @@ When the host requests a worker, `dispatch` selects checks from its objective an
 
 `init` checks Magpie's export and project files. Actual events depend on host permissions and trust. Claude Code emitted all four events in an isolated test with scripted model responses. An untrusted Codex project disabled hooks. Trusted activation there remains unverified. Replay protection requires a stable `turn_id`, `prompt_id` or `event_id` within a session.
 
+### Worked example · Forecast leakage
+
+With sales of **18, 20, 22**, adding two per day gives a two-day forecast of **24, 26**. Both predictions are due now. What happens if tomorrow's actual sales turn out to be 22?
+
+| Rule for day two | Calculation | Forecast |
+| --- | --- | --- |
+| Use today's prediction for tomorrow | 24 + 2 | **26** |
+| Read tomorrow's hidden sales | 22 + 2 | **24** |
+
+[Change the hidden observation](https://ztxtech.github.io/aion/#replay) or run the [Node.js example](example/forecast-replay.mjs) with no model or API key. The script changes 24 to 25, so the second prediction on the leaky path moves from 26 to 27.
+
+```sh
+git clone --depth 1 --branch Orca https://github.com/ztxtech/aion.git
+cd aion
+node example/forecast-replay.mjs
+```
+
+`fixedOriginReplay[1] changed sales` identifies the changed cell. In a real model, also check randomness and input alignment. A rolling forecast may use the observation once it arrives.
+
 ## Verify and contribute
 
 Run `npm test` in the checkout and `npm run test:magpie` with Magpie installed. The [regression matrix](.opencode/evals/regression-matrix.md#74-public-npm-release) covers the public npm package. The [host guide](docs/HOST.md) explains the 11 checks and how to choose them.
@@ -90,28 +177,6 @@ The OpenCode plugin and `aion-ts` remain on [master](https://github.com/ztxtech/
 **AION** is a time-series harness — an explicit control layer that connects task specification, runtime execution, and result assessment into one stable process for next-generation time-series workloads.
 
 Time-series research is moving beyond fixed forecasting benchmarks toward tasks that combine prediction, contextual reasoning, tool use, and structured decision support. AION formalizes these as triples of _task file, workspace, and validation interface_, organizing the system around multi-agent dispatch with layered review gates.
-
-<p align="center">
-  <a href="#-quick-start"><img src="https://img.shields.io/badge/Quick_Start-3_min-blue?style=for-the-badge" alt="Quick Start"></a>
-  <a href="#-components"><img src="https://img.shields.io/badge/Components-8B5CF6?style=for-the-badge" alt="Components"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License"></a>
-  <a href="https://arxiv.org/abs/2605.25045"><img src="https://img.shields.io/badge/arXiv-2605.25045-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv"></a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/OpenCode-V2-blue?logo=terminal&logoColor=white" alt="OpenCode">
-  <img src="https://img.shields.io/badge/Python-≥3.10-3776AB?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Multi_Agent-6_Roles-F59E0B?style=flat" alt="Multi-Agent">
-  <img src="https://img.shields.io/badge/Protocols-8-06B6D4?style=flat" alt="Protocols">
-  <img src="https://img.shields.io/badge/Evals-5_Gates-EC4899?style=flat" alt="Evals">
-  <img src="https://img.shields.io/badge/Time_Series-Harness-7C3AED?style=flat" alt="Time Series">
-  <img src="https://img.shields.io/badge/Task_Levels-L0--L3-FF6B6B?style=flat" alt="Task Levels">
-  <img src="https://img.shields.io/badge/Context-20K_Startup_Budget-06B6D4?style=flat" alt="Context Budget">
-  <img src="https://img.shields.io/badge/Version-1.0.0-111827?style=flat" alt="Version 1.0.0">
-  <a href="https://github.com/ztxtech/aion"><img src="https://img.shields.io/github/stars/ztxtech/aion?style=social" alt="GitHub stars"></a>
-  <img src="https://img.shields.io/github/last-commit/ztxtech/aion?color=orange" alt="Last Commit">
-  <a href="https://deepwiki.com/ztxtech/aion"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
-</p>
 
 ---
 

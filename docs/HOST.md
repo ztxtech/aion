@@ -20,6 +20,75 @@ const planning = aion.guide("skills", "planning");
 - For a reviewed task, request independent `ts-critic` and `c-critic` reports for the same task and revision. Use `review(tsId, coldId)` and follow its `decision`. Only `allow-stop` permits approval. Keep working on `continue` or `rebuttal-required`. For rechecks use the original issue strings and arrays for `remaining_gap` and `required_next_change`.
 - Use `guide("skills", "self-purify")` for reflection. `reflect({task_id, entries})` records experiences. `reflect({task_id, trials})` evaluates proposals. `reflect()` reads results. Two independent matching improvements are required for a recommendation. Adoption needs separate authorization.
 
+## Run one worker with Orca
+
+Use the same project root throughout. The host is the agent session you are talking to. Magpie assigns the project's four hooks to that host. AION provides the checks and keeps the receipts. The host decides when a second opinion is useful and asks Orca to run it.
+
+### Check the project
+
+1. Install [Magpie](https://github.com/yetone/magpie) with `library project` support. If you want Magpie to manage model access, connect the provider in **Providers → Add provider** and select each agent's model in **Agents**. If your agents already have working model access, leave those settings in place. `aion init` only registers project hooks in Magpie.
+2. Open the project in [Orca](https://github.com/stablyai/orca). Start your main agent in that worktree. Use its local terminal for the commands below. Run `npx @ztxtech/aion init --dry-run` to preview the plan, then `npx @ztxtech/aion init` to apply it. Add `--agents codex` or `--agents claude` to both commands to configure a single host.
+3. Check the assignments in **Magpie → Library → Projects** or use `magpie library project hook list "$PWD" --json`. If you set `MAGPIE_BIN`, use `"$MAGPIE_BIN"` in place of `magpie`. Look for four `aion-…` keys under `hooks` with the intended host IDs. `verified: true` checks registration. To check delivery, start a fresh session where project hooks are permitted and inspect the `SessionStart` event for the AION mode and guide path.
+
+### Pick a worker
+
+Run the following in an Orca coordinator session. AION uses `orca` on macOS and `orca-ide` on Linux by default. If necessary, set `ORCA_CLI_COMMAND` to the executable path in the environment that starts the host. Use that executable for the checks below as well.
+
+```sh
+orca worktree current --json
+orca agent installed --environment local --worktree current --json
+orca agent models --agent pi --environment local --worktree current --json
+```
+
+Check `result.worktree.path` against the project root. Pick an ID from `result.agents[].id` and use it in place of `pi` if needed. From the matching model entry, copy `id` and one of its `efforts[].value` strings. Preserve any provider prefix. `init --agents` selects hook recipients. The `agent` below selects a worker independently.
+
+### Dispatch and inspect the result
+
+This example launches one real worker and may consume model quota. In the coordinator's project terminal, run `node` and enter these blocks in the same Node session. If you cloned AION itself and skipped `init`, import `./scripts/index.mjs` instead. The sample Pi model and effort are one tested combination. Use a combination from your own catalog.
+
+```js
+const aion = await import("./.aion/runtime/scripts/index.mjs")
+const choice = { agent: "pi", model: "magpie/codex/gpt-6.3-astra", effort: "low" }
+const packet = {
+  task_id: "forecast-replay-audit",
+  role: "worker",
+  objective: "Check how a fixed-origin forecast replay detects a changed value.",
+  focus: [
+    "Read .aion/runtime/scripts/forecast.mjs or, in the AION repository, scripts/forecast.mjs.",
+    "For sales, compare [[24],[26]] with [[24],[24]]. Which cell changed? Cite the file you inspected."
+  ],
+  constraints: ["Read only. Do not edit files, use the network or launch more workers."],
+  output: "reportback",
+  validity: "valid"
+}
+const receipt = aion.dispatch(packet, choice)
+console.log(receipt.dispatchId, receipt.launch)
+```
+
+Keep the `dispatchId`. Run the next block as often as needed, without submitting the job again. After restarting Node, import the module again and replace `receipt.dispatchId` with the saved ID in quotes.
+
+```js
+{
+  const state = aion.status(receipt.dispatchId)
+  console.log(state.status, state.outcome, state.launch)
+  if (state.executionSucceeded) {
+    const result = aion.report(state.dispatchId)
+    console.log(result.status, result.completed_work, result.remaining_gaps, result.evidence)
+  }
+}
+```
+
+Compare `launch` with `choice`. A successful execution can still report `partial` or `blocked`. For this example, check that the worker names the second row (`fixedOriginReplay[1]`), the `sales` variable and the change from 26 to 24. Open the cited file to verify the explanation. The receipt is stored under `.aion/memory/<dispatchId>.json` and the event sequence in `.aion/trace.md`.
+
+| Symptom | What to check |
+| --- | --- |
+| The preview works but setup fails | The preview only builds a plan. Check `MAGPIE_BIN`, `library project` support and conflicting project assignments. |
+| Hooks appear in Magpie but the host is silent | Check the project path, the selected host, its hook log and existing trust settings. Start a fresh session. |
+| Orca cannot find a worker or model | Confirm the current worktree, install or configure that agent and query its model and effort list again. |
+| A launch times out or a receipt is missing | Check the Orca run history before retrying. With a known ID use `orca orchestration worker-show --dispatch "$ID" --full --json`. Look for matching requested and effective settings and a completed outcome. |
+
+For a real task, replace the sample objective, evidence and constraints. Use the task validity assessment. Carry every amendment forward and stop dispatch if the task is blocked. For an independent review pair, use distinct `ts-critic` and `c-critic` workers on the same task and revision. After both reports validate, call `aion.review(tsId, coldId)` and inspect its `decision` and any `handoff`.
+
 ## Selecting a check
 
 `UserPromptSubmit` scans the first 4,096 characters of a prompt for Chinese and English task cues. A match adds at most two short hints. The hints never start a search, model, exploration or worker. They are deterministic suggestions that may miss implicit tasks or match quoted text. The host can ignore them or load a different check.
