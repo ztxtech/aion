@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
+
   <link rel="canonical" href="https://ztxtech.github.io/aion/">
   <meta name="title" content="AION | Time Series Research with Magpie and Orca">
   <meta name="description" content="Configure Magpie project hooks, dispatch workers with Orca and see how AION compares hypotheses, tracks evidence and pairs independent reviews.">
@@ -11,7 +11,7 @@
   <meta name="author" content="Tianxiang Zhan, Xiaobao Song, Tong Guan, Shirui Pan, Ming Jin">
   <meta name="robots" content="index, follow">
   <meta name="language" content="English">
-  
+
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="AION Project">
   <meta property="og:title" content="AION | Time Series Research with Magpie and Orca">
@@ -44,57 +44,20 @@
   <meta name="citation_publication_date" content="2026">
   <meta name="citation_conference_title" content="arXiv preprint">
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2605.25045.pdf">
-  
+
   <meta name="theme-color" content="#7C3AED">
   <meta name="msapplication-TileColor" content="#7C3AED">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
   <title>AION | Time Series Research with Magpie and Orca</title>
-  
+
   <link rel="icon" type="image/svg+xml" href="static/images/aion-logo.svg">
   <link rel="apple-touch-icon" href="static/images/aion-logo.svg">
-  
-  <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/aion.css">
-  
-  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  
-  <noscript>
-    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  </noscript>
-  
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.min.js"></script>
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({
-      startOnLoad: true,
-      theme: 'base',
-      themeVariables: {
-        fontFamily: 'Inter, sans-serif',
-        fontSize: '14px',
-        primaryColor: '#ffffff',
-        primaryTextColor: '#1e293b',
-        primaryBorderColor: '#7C3AED',
-        lineColor: '#94a3b8',
-        secondaryColor: '#f8fafc',
-        tertiaryColor: '#f1f5f9'
-      }
-    });
-  </script>
   <script defer src="static/js/aion.js"></script>
-  
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -119,580 +82,150 @@
   </script>
 </head>
 <body>
-
-  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
-  </button>
-
+  <header>
+    <a class="brand" href="#main-content"><img src="static/images/aion-logo.svg" width="40" height="40" alt="">AION</a>
+    <nav>
+      <a href="https://github.com/ztxtech/aion">GitHub</a>
+      <button id="guide-language" type="button" hidden>简体中文</button>
+      <noscript><a href="https://github.com/ztxtech/aion/blob/Orca/README.zh-CN.md">中文指南</a></noscript>
+    </nav>
+  </header>
   <main id="main-content">
-  
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            
-            <div class="logo-container">
-              <img src="static/images/aion-logo.svg" alt="AION Logo" class="aion-logo">
-            </div>
-            
-            <h1 class="title is-1 publication-title">AION: Next-Generation Tasks and Practical Harness for Time Series</h1>
-            <div class="is-size-5 publication-authors">
-              <span class="author-block">
-                <a href="https://ztxtech.github.io/" target="_blank">Tianxiang Zhan</a><sup>1</sup>,
-              </span>
-              <span class="author-block">
-                <a href="https://scholar.google.com/citations?user=NlNF6b0AAAAJ" target="_blank">Xiaobao Song</a><sup>2,1</sup>,
-              </span>
-              <span class="author-block">
-                <a href="https://scholar.google.com/citations?user=Xgp-fIgAAAAJ" target="_blank">Tong Guan</a><sup>3,1</sup>,
-              </span>
-              <span class="author-block">
-                <a href="https://trust-agi.github.io/author/shirui-pan/" target="_blank">Shirui Pan</a><sup>1</sup>,
-              </span>
-              <span class="author-block">
-                <a href="https://mingjin.dev/" target="_blank">Ming Jin</a><sup>1</sup>
-              </span>
-            </div>
-
-            <div class="is-size-5 publication-authors">
-              <span class="author-block">
-                <sup>1</sup>Griffith University &nbsp;&nbsp;
-                <sup>2</sup>Shenzhen University &nbsp;&nbsp;
-                <sup>3</sup>Zhejiang University
-              </span>
-              <br>
-              <span class="publication-venue">arXiv preprint, 2026</span>
-            </div>
-
-            <div class="column has-text-centered">
-              <div class="publication-links">
-                <span class="link-block">
-                  <a href="#orchestration" class="button is-normal is-rounded is-dark">How AION works</a>
-                </span>
-                <span class="link-block">
-                  <a href="https://arxiv.org/pdf/2605.25045.pdf" target="_blank"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                    <span>Paper</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="https://github.com/ztxtech/aion" target="_blank"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fab fa-github"></i></span>
-                    <span>Star on GitHub</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="https://arxiv.org/abs/2605.25045" target="_blank"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="ai ai-arxiv"></i></span>
-                    <span>arXiv</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="https://deepwiki.com/ztxtech/aion" target="_blank"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fas fa-book"></i></span>
-                    <span>DeepWiki</span>
-                  </a>
-                </span>
-              </div>
-            </div>
-          </div>
+    <div class="publication" id="paper">
+      <h1>AION: Next-Generation Tasks and Practical Harness for Time Series</h1>
+      <div class="authors">
+        <span class="author-block">
+          <a href="https://ztxtech.github.io/" target="_blank">Tianxiang Zhan</a><sup>1</sup>,
+        </span>
+        <span class="author-block">
+          <a href="https://scholar.google.com/citations?user=NlNF6b0AAAAJ" target="_blank">Xiaobao Song</a><sup>2,1</sup>,
+        </span>
+        <span class="author-block">
+          <a href="https://scholar.google.com/citations?user=Xgp-fIgAAAAJ" target="_blank">Tong Guan</a><sup>3,1</sup>,
+        </span>
+        <span class="author-block">
+          <a href="https://trust-agi.github.io/author/shirui-pan/" target="_blank">Shirui Pan</a><sup>1</sup>,
+        </span>
+        <span class="author-block">
+          <a href="https://mingjin.dev/" target="_blank">Ming Jin</a><sup>1</sup>
+        </span>
+      </div>
+      <div class="authors">
+        <span class="author-block"><sup>1</sup>Griffith University ·</span>
+        <span class="author-block"><sup>2</sup>Shenzhen University ·</span>
+        <span class="author-block"><sup>3</sup>Zhejiang University</span>
+      </div>
+      <nav>
+        <a class="start" href="#setup"><span lang="en">Get started</span><span lang="zh-CN">快速开始</span> ↓</a>
+        <a href="https://arxiv.org/pdf/2605.25045.pdf"><span lang="en">Paper</span><span lang="zh-CN">论文</span> ↗</a>
+        <a href="https://arxiv.org/abs/2605.25045">arXiv</a>
+        <a href="#BibTeX">BibTeX</a>
+      </nav>
+    </div>
+    <figure id="orchestration">
+      <div class="agents">
+        <div class="node">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#6830ce" stroke-width="2" stroke-linecap="round">
+            <path d="M5 8h9m4 0h9M5 16h3m4 0h15M5 24h15m4 0h3"/>
+            <circle cx="16" cy="8" r="2.5"/>
+            <circle cx="10" cy="16" r="2.5"/>
+            <circle cx="22" cy="24" r="2.5"/>
+          </svg>
+          <b>Magpie</b>
+          <span lang="en">Register project hooks</span><span lang="zh-CN">注册项目 Hook</span>
+        </div>
+        <div class="handoff">
+          <span>SessionStart</span>
+          <i aria-hidden="true"></i>
+        </div>
+        <div class="node lead">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13" cy="13" r="9"/>
+            <path d="m20 20 8 8M7 14h3l2-5 3 9 2-5h2"/>
+          </svg>
+          <b lang="en">Lead agent</b><b lang="zh-CN">主智能体</b>
+          <span lang="en">Select AION protocols as needed</span><span lang="zh-CN">按需选择 AION 协议</span>
+        </div>
+        <div class="handoff">
+          <span lang="en">Tasks</span><span lang="zh-CN">任务</span>
+          <i aria-hidden="true"></i>
+          <i class="back" aria-hidden="true"></i>
+          <span lang="en">Reports</span><span lang="zh-CN">报告</span>
+        </div>
+        <div class="node" id="orca">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#6830ce" stroke-width="2" stroke-linecap="round">
+            <circle cx="16" cy="7" r="4"/>
+            <circle cx="7" cy="24" r="4"/>
+            <circle cx="25" cy="24" r="4"/>
+            <path d="M16 11v4H7v5m9-5h9v5"/>
+          </svg>
+          <b>Orca</b>
+          <span lang="en">Dispatch workers</span><span lang="zh-CN">派发子智能体</span>
         </div>
       </div>
-    </div>
-  </section>
-
-  <article id="orchestration" class="research-guide" lang="en" aria-labelledby="guide-title">
-    <div class="guide-body">
-      <header>
-        <div class="guide-top">
-          <span class="guide-label">AION 2.0 · <span lang="en">Technical guide</span><span lang="zh-CN">技术指南</span></span>
-          <button type="button" id="guide-language" hidden>简体中文</button>
-          <noscript><a href="https://github.com/ztxtech/aion/blob/Orca/README.zh-CN.md">中文指南</a></noscript>
-        </div>
-        <h2 id="guide-title"><span lang="en">How AION orchestrates research</span><span lang="zh-CN">AION 如何编排研究任务</span></h2>
-        <p class="guide-lead" lang="en">Your main agent runs the investigation. It reads AION protocols as needed, decides which hypotheses to test and asks Orca for help when a task can be checked independently.</p>
-        <p class="guide-lead" lang="zh-CN">你正在对话的主智能体负责研究决策。它按需读取 AION 协议，选择要验证的假设，把能独立验收的任务交给 Orca 调度。</p>
-        <nav class="role-map" aria-labelledby="guide-title">
-          <a href="#setup">
-            <strong>Magpie</strong>
-            <span lang="en">Assign hooks to hosts</span><span lang="zh-CN">给宿主分配项目 Hook</span>
-          </a>
-          <span class="transfer"><span lang="en">Hooks</span><span lang="zh-CN">事件</span><i aria-hidden="true"></i></span>
-          <a href="#strategy">
-            <strong lang="en">Host + AION</strong><strong lang="zh-CN">主智能体 + AION</strong>
-            <span lang="en">Choose the next test</span><span lang="zh-CN">决定下一步实验</span>
-          </a>
-          <span class="transfer"><span lang="en">Task</span><span lang="zh-CN">派发</span><i aria-hidden="true"></i><i aria-hidden="true"></i><span lang="en">Report</span><span lang="zh-CN">回传</span></span>
-          <a href="#orca">
-            <strong>Orca</strong>
-            <span lang="en">Run workers and reviewers</span><span lang="zh-CN">调度执行与审查智能体</span>
-          </a>
-        </nav>
-        <nav class="guide-index" aria-label="AION 2.0">
-          <a href="#strategy"><span lang="en">Research strategy</span><span lang="zh-CN">研究策略</span></a>
-          <a href="#setup"><span lang="en">Magpie setup</span><span lang="zh-CN">Magpie 配置</span></a>
-          <a href="#orca"><span lang="en">Orca dispatch</span><span lang="zh-CN">Orca 调度</span></a>
-          <a href="#review"><span lang="en">Review and memory</span><span lang="zh-CN">双审与记忆</span></a>
-          <a href="#paper"><span lang="en">Original paper</span><span lang="zh-CN">论文原版</span></a>
-        </nav>
-      </header>
-
-      <section id="strategy" aria-labelledby="strategy-title">
-        <h3 id="strategy-title"><span lang="en">How the host chooses the next experiment</span><span lang="zh-CN">主智能体怎样选择下一步实验</span></h3>
-        <p lang="en">Suppose backtest error falls when the input window grows from 24 to 96 hours. The longer window may have dropped the hardest early samples. The host first compares both runs on the same forecast origins, with the same masks and scoring code. If the gain disappears, the original comparison cannot establish that more history helped.</p>
-        <p lang="zh-CN">假设输入窗口从 24 小时延长到 96 小时，回测误差下降了。长窗口可能恰好跳过了最难预测的头几天。主智能体先取两组实验共有的预测起点，用同一套掩码和评分代码重新评估。如果优势消失，原来的结果就不足以证明更长的历史有用。</p>
-        <p lang="en">If several explanations remain, the host records hypotheses and results with <code>explore(event)</code>. It reads <code>explore().next</code> to decide which test to run or delegate.</p>
-        <p lang="zh-CN">如果还有多种解释，主智能体用 <code>explore(event)</code> 记录假设和验证结果，读取 <code>explore().next</code>，决定接下来自己做哪项实验、委派哪项任务。</p>
-        <ol class="decision-path">
-          <li>
-            <strong lang="en">Compare peers · BFS</strong><strong lang="zh-CN">广度优先 · BFS</strong>
-            <p lang="en">Start with at least three hypotheses, each with a testable prediction. Check sample alignment, scoring consistency and history length in separate branches. Record evidence for every sibling before going deeper.</p>
-            <p lang="zh-CN">至少提出三个假设，每个都要有可验证的预测。分别检查样本对齐、评分一致性和历史窗口长度，等同层分支都有证据后再深入。</p>
+      <div class="research">
+        <ol>
+          <li class="node" id="strategy">
+            <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#6830ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 6v4H5v5m11-5v5m0-5h11v5M16 19v4h7v4"/>
+              <circle cx="16" cy="4" r="2"/>
+              <circle cx="5" cy="17" r="2"/>
+              <circle cx="16" cy="17" r="2"/>
+              <circle cx="27" cy="17" r="2"/>
+              <circle cx="23" cy="28" r="2"/>
+            </svg>
+            <b lang="en">Compare hypotheses (BFS)</b><b lang="zh-CN">广度优先比较假设（BFS）</b>
+            <span lang="en">Follow the strongest lead (DFS)</span><span lang="zh-CN">深入验证最优分支（DFS）</span>
           </li>
-          <li>
-            <strong lang="en">Resolve ties · compare</strong><strong lang="zh-CN">处理平局 · compare</strong>
-            <p lang="en">With <code>comparison</code> enabled, fix the metric, direction, sample ID and evaluator ID. AION rejects mismatches. A tie for the lead requires new evidence distinct from that of sibling branches, or a refutation. Without this option, higher scores win and ties follow insertion order.</p>
-            <p lang="zh-CN">启用 <code>comparison</code> 时，先固定指标、优化方向、样本标识和评分器标识。AION 会拒绝不匹配的结果。领先分支并列时，需要补充同层分支都没用过的新证据，或证伪其中的假设。未启用时，分数高的优先，同分按加入顺序选择。</p>
+          <li class="node">
+            <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#6830ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4v23h24M8 20l5-8 5 4 8-10M8 24l5-4 5 3 8-8"/>
+            </svg>
+            <b lang="en">Run experiments</b><b lang="zh-CN">执行实验</b>
+            <span lang="en">Record evidence</span><span lang="zh-CN">记录证据</span>
           </li>
-          <li>
-            <strong lang="en">Follow the evidence · DFS</strong><strong lang="zh-CN">深度优先 · DFS</strong>
-            <p lang="en">Expand the strongest supported branch into at least two tests. If history length still matters on matched samples, compare recent and seasonal context. When a path runs out of support, return to the next viable branch.</p>
-            <p lang="zh-CN">选证据最强的可行分支，展开至少两个子假设。如果样本对齐后长窗口仍有优势，就分别验证近期信息和季节信息的贡献。遇到反证且路径走不通时，回退到其他可行分支。</p>
+          <li class="node" id="review">
+            <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#087965" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m2 9 4 4 7-8m5 4 4 4 7-8M7 18v4h18v-4m-9 4v6"/>
+            </svg>
+            <b lang="en">Two independent reviews</b><b lang="zh-CN">两位审查者独立复核</b>
+            <span lang="en">Both must approve the same revision</span><span lang="zh-CN">同一版结果须经双方通过</span>
           </li>
         </ol>
-        <details>
-          <summary><span lang="en">When should the host delegate?</span><span lang="zh-CN">什么任务值得派发？</span></summary>
-          <p lang="en">The <a href="https://github.com/ztxtech/aion/blob/Orca/.opencode/rules/core.md">research protocol</a> gives the host four levels. The host assesses scope and risk. The CLI only handles initialization and settings.</p>
-          <p lang="zh-CN"><a href="https://github.com/ztxtech/aion/blob/Orca/.opencode/rules/core.md">研究协议</a>给出四个任务等级。主智能体按工作范围和风险判断等级，CLI 只负责初始化和配置。</p>
-          <dl class="hook-events">
-            <div><dt>L0</dt><dd lang="en">Answer a direct question locally.</dd><dd lang="zh-CN">简单问题由主智能体直接回答。</dd></div>
-            <div><dt>L1</dt><dd lang="en">For a narrow check, involve at most one specialist.</dd><dd lang="zh-CN">范围明确的单项核对，最多派一名专业智能体。</dd></div>
-            <div><dt>L2</dt><dd lang="en">Clarify requirements, collect evidence and implement. Request technical review at milestones and an independent final review.</dd><dd lang="zh-CN">依次澄清需求、收集证据、实施。关键节点做技术审查，最后独立复核。</dd></div>
-            <div><dt>L3</dt><dd lang="en">Compare alternative explanations, challenge assumptions and plan experiments before implementation. Require both reviews before closing.</dd><dd lang="zh-CN">先比较备选解释、反驳关键假设、设计实验，再实施。结束前必须通过双审。</dd></div>
-          </dl>
-        </details>
-        <details>
-          <summary><span lang="en">Which checks run automatically?</span><span lang="zh-CN">哪些检查会自动执行？</span></summary>
-          <p lang="en">The prompt hook suggests up to two of the 11 research checks. A hint launches no experiment. The host can read a guide, run a validator or delegate. At dispatch, AION selects guides from the objective and focus. Set <code>checks: ["comparison"]</code> to choose one or <code>checks: []</code> to omit them.</p>
-          <p lang="zh-CN">提交问题时，Hook 从 11 类研究检查中最多提示两项，不会自动启动实验。主智能体选择阅读指南、运行校验器或派发任务。派发时，AION 根据目标和重点选择指南。指定 <code>checks: ["comparison"]</code> 可只带一项，<code>checks: []</code> 可全部省略。</p>
-          <p lang="en">After setup, start <code>node</code> at the project root to see which guide a request selects.</p>
-          <p lang="zh-CN">初始化后，在项目根目录启动 <code>node</code>，可查看问题会匹配哪份指南。</p>
-          <pre><code data-runtime="Node.js">const research = await import("./.aion/runtime/scripts/index.mjs")
-const names = research.selectChecks("Compare baselines with different history lengths")
-names.map(name =&gt; research.guide("checks", name))</code></pre>
-          <p><a href="https://github.com/ztxtech/aion/blob/Orca/docs/HOST.md#selecting-a-check"><span lang="en">All 11 checks</span><span lang="zh-CN">全部 11 类检查</span></a> · <a href="https://github.com/ztxtech/aion/blob/Orca/scripts/explore.mjs">explore.mjs</a></p>
-        </details>
-      </section>
-      <section id="setup" aria-labelledby="setup-title">
-        <h3 id="setup-title"><span lang="en">Manage project hooks with Magpie</span><span lang="zh-CN">用 Magpie 管理项目 Hook</span></h3>
-        <p lang="en">Install Node.js 20+, npm, a POSIX shell, <a href="https://github.com/yetone/magpie">Magpie</a> with project library support and the <a href="https://github.com/stablyai/orca">Orca CLI</a>. Open the research project in Orca. Run the commands from its root.</p>
-        <p lang="zh-CN">准备 Node.js 20+、npm、POSIX Shell、支持项目库的 <a href="https://github.com/yetone/magpie">Magpie</a> 和 <a href="https://github.com/stablyai/orca">Orca CLI</a>。用 Orca 打开研究项目，在项目根目录执行命令。</p>
-        <p lang="en">If your agents already have model access, keep those settings. To manage access in Magpie, connect a provider in <strong>Providers → Add provider</strong>, select models under <strong>Agents</strong> and start a fresh session.</p>
-        <p lang="zh-CN">智能体已有可用的模型时，沿用现有配置即可。若要统一管理，在 Magpie 的 <strong>Providers → Add provider</strong> 接入模型服务，再到 <strong>Agents</strong> 选择各智能体使用的模型，重新开启会话。</p>
-        <pre><code>npx @ztxtech/aion init <span>--dry-run</span></code></pre>
-        <pre><code>npx @ztxtech/aion init</code></pre>
-        <p lang="en">The preview shows the plan. The second command installs the project runtime under <code>.aion/</code> and registers four hooks for Codex and Claude Code. To target just one host, append <code>--agents codex</code> or <code>--agents claude</code> to both commands. Existing instructions, skills and model settings stay in place.</p>
-        <p lang="zh-CN">第一条只预览。第二条将运行文件安装到 <code>.aion/</code>，默认给 Codex 和 Claude Code 注册四种 Hook。只用一个宿主时，两条命令都加上 <code>--agents codex</code> 或 <code>--agents claude</code>。原有指令、技能和模型设置保持不变。</p>
-        <dl class="hook-events">
-          <div><dt>SessionStart</dt><dd lang="en">Provides the effective mode, session key and host guide path.</dd><dd lang="zh-CN">返回生效模式、会话标识和宿主指南路径。</dd></div>
-          <div><dt>UserPromptSubmit</dt><dd lang="en">Applies session choices and suggests relevant research checks.</dd><dd lang="zh-CN">处理会话偏好，按需提示研究检查项。</dd></div>
-          <div><dt>PreToolUse</dt><dd lang="en">Blocks recognized native worker calls so the host can dispatch through Orca.</dd><dd lang="zh-CN">拦截已识别的原生智能体调用，提示主智能体改由 Orca 派发。</dd></div>
-          <div><dt>Stop</dt><dd lang="en">Can prompt a bound autonomous session to continue unfinished work.</dd><dd lang="zh-CN">自主模式下，提醒已绑定的会话继续处理未完成的探索。</dd></div>
-        </dl>
-        <details>
-          <summary><span lang="en">Verify registration and event delivery</span><span lang="zh-CN">如何分别检查注册和实际触发</span></summary>
-          <p lang="en">In <strong>Library → Projects</strong>, select your folder and look for four <code>aion-…</code> assignments. With <code>magpie</code> on your path, inspect the same project from the terminal.</p>
-          <p lang="zh-CN">在 <strong>Library → Projects</strong> 打开项目目录，检查四条 <code>aion-…</code> 记录及其接收宿主。若终端能找到 <code>magpie</code>，也可以直接查询。</p>
-          <pre><code>magpie library project hook list "$PWD" <span>--json</span></code></pre>
-          <p lang="en">If needed, set <code>MAGPIE_BIN</code> to the executable path and run <code>"$MAGPIE_BIN"</code> in place of <code>magpie</code>. Repeating setup with the same assignments should give <code>added: []</code>.</p>
-          <p lang="zh-CN">命令不在搜索路径时，设置 <code>MAGPIE_BIN</code> 指向可执行文件，将命令中的 <code>magpie</code> 换成 <code>"$MAGPIE_BIN"</code>。用相同参数再次初始化，应返回 <code>added: []</code>。</p>
-          <p lang="en"><code>verified: true</code> confirms the Magpie export and selected project files, <code>.codex/hooks.json</code> or <code>.claude/settings.local.json</code>. To confirm delivery, start a new session where project hooks are permitted. Look for AION and the active mode in the <code>SessionStart</code> log.</p>
-          <p lang="zh-CN"><code>verified: true</code> 表示 Magpie 导出记录与对应的项目文件 <code>.codex/hooks.json</code> 或 <code>.claude/settings.local.json</code> 一致。要确认实际触发，在允许项目 Hook 的宿主里新开会话，查看 <code>SessionStart</code> 日志中是否出现 AION 和当前模式。</p>
-          <p lang="en">The registered command uses absolute paths to Node and the project. If you move either, inspect the old assignment in Magpie and resolve any stale paths before running <code>init</code> again.</p>
-          <p lang="zh-CN">注册的命令使用 Node 和项目的绝对路径。移动项目或更换 Node 路径后，先在 Magpie 中检查原有分配，处理失效路径，再执行 <code>init</code>。</p>
-        </details>
-        <details>
-          <summary><span lang="en">Switch between interactive and autonomous work</span><span lang="zh-CN">切换交互和自主模式</span></summary>
-          <p lang="en">You, your agent or the host can read the project setting with the first command. Choose one of the other two to change it. Interactive mode asks about key decisions. Autonomous mode is the default and stays within existing permissions.</p>
-          <p lang="zh-CN">你、智能体和宿主都能用第一条命令查看项目设置。后两条按需选一条执行。交互模式会在关键决策前询问，默认的自主模式在已有权限内推进。</p>
-          <pre><code>npx @ztxtech/aion config</code></pre>
-          <pre><code>npx @ztxtech/aion config mode interactive</code></pre>
-          <pre><code>npx @ztxtech/aion config mode autonomous</code></pre>
-          <p lang="en">The next event reads <code>.aion/config.json</code>. In chat, send <code>/aion interactive</code> or <code>/aion auto</code> to override it for this session. Send <code>/aion default</code> to follow the project again.</p>
-          <p lang="zh-CN">项目设置保存在 <code>.aion/config.json</code>，从下一个事件生效。单独发送 <code>/aion interactive</code> 或 <code>/aion auto</code> 只覆盖当前会话。发送 <code>/aion default</code> 恢复跟随项目。</p>
-        </details>
-      </section>
-
-      <section id="orca" aria-labelledby="orca-title">
-        <h3 id="orca-title"><span lang="en">Dispatch a worker through Orca</span><span lang="zh-CN">通过 Orca 派发任务</span></h3>
-        <p lang="en"><strong>Magpie determines which host receives hooks. The host chooses who runs each task.</strong> A Codex session can ask Pi to inspect a split while another worker checks the evaluator. Workers share the current worktree. Parallelize independent reads and separate the files each worker may edit.</p>
-        <p lang="zh-CN"><strong>Magpie 管理谁接收 Hook，主智能体决定每个任务交给谁。</strong>例如，在 Codex 中让 Pi 复核数据划分，同时让另一名智能体检查评分器。它们共享当前工作区。独立的只读任务可以并行，写入时应分开各自负责的文件。</p>
-        <p lang="en">From the coordinator session, confirm the project path and list the installed agents. Replace <code>pi</code> with the desired agent ID. On Linux use <code>orca-ide</code>. A custom installation can set <code>ORCA_CLI_COMMAND</code> to the executable path.</p>
-        <p lang="zh-CN">在主会话里核对项目路径，列出已安装的智能体。第三条命令中的 <code>pi</code> 可换成目标智能体的 ID。Linux 默认使用 <code>orca-ide</code>。自定义安装可用 <code>ORCA_CLI_COMMAND</code> 指定可执行文件路径。</p>
-        <pre><code>orca worktree current <span>--json</span>
-
-orca agent installed <span>--environment</span> local <span>--worktree</span> current <span>--json</span>
-
-orca agent models <span>--agent</span> pi <span>--environment</span> local <span>--worktree</span> current <span>--json</span></code></pre>
-        <p lang="en">Pick <code>agent</code> from <code>result.agents[].id</code>. Copy the full <code>result.models[].id</code>, including the provider prefix, and one supported <code>efforts[].value</code>. Choose separately for each task.</p>
-        <p lang="zh-CN">从 <code>result.agents[].id</code> 选择智能体，保留 <code>result.models[].id</code> 的完整服务商前缀，再从该模型的 <code>efforts[].value</code> 选择推理强度。每个任务可以单独选型。</p>
-        <p lang="en">If you have both backtests, give the host a concrete assignment.</p>
-        <p lang="zh-CN">如果已有两组回测结果，可以直接把这项任务交给主智能体。</p>
-        <blockquote lang="en">Compare the 24-hour and 96-hour backtests on shared forecast origins. Ask an Orca worker to audit the split and scoring masks independently. Return the dispatch ID, evidence files and anything still missing.</blockquote>
-        <blockquote lang="zh-CN">对比 24 小时和 96 小时输入窗口的回测，只使用共同的预测起点。通过 Orca 派一名智能体独立复核数据划分和评分掩码。返回派发编号、证据文件和仍缺失的信息。</blockquote>
-        <details id="worker-example">
-          <summary><span lang="en">Run a read-only hook audit without a dataset</span><span lang="zh-CN">实跑一次只读 Hook 审查，无需数据集</span></summary>
-          <p lang="en">Start <code>node</code> in the project root from an Orca coordinator. This launches a real worker and can consume model quota. Adapt <code>choice</code> to your catalog and run this block once. The worker reads the registration source only.</p>
-          <p lang="zh-CN">在 Orca 主会话的项目根目录启动 <code>node</code>。这段代码会派发一个真实任务，可能消耗模型额度。先按本机目录调整 <code>choice</code>，以下代码只运行一次。任务只读取 Hook 注册源码。</p>
-          <pre><code id="dispatch-code" data-runtime="Node.js">const { existsSync } = await import("node:fs")
-const scripts = existsSync(".aion/runtime/scripts/index.mjs") ? ".aion/runtime/scripts" : "scripts"
-const aion = await import(`./${scripts}/index.mjs`)
-const choice = { agent: "pi", model: "magpie/codex/gpt-6.3-astra", effort: "low" }
-const packet = {
-  task_id: "hook-contract-audit",
-  role: "worker",
-  objective: "Explain what AION verifies when registering project hooks with Magpie.",
-  focus: [
-    `Read only ${scripts}/magpie-sync.mjs and cite that project-relative path in evidence.`,
-    "List the four host event names and explain why verified can be true while hookActivation is unverified."
-  ],
-  constraints: [
-    "Read source only. Do not access private files or live configuration.",
-    "Do not run the module, invoke Magpie, edit files, use the network or launch workers."
-  ],
-  checks: [],
-  output: "reportback",
-  validity: "valid"
-}
-const receipt = aion.dispatch(packet, choice)
-console.log(receipt.dispatchId, receipt.launch)</code></pre>
-          <p lang="en">In the same Node session, repeat only the following block until the worker finishes. Keep the dispatch ID for recovery.</p>
-          <p lang="zh-CN">保留派发编号，在同一个 Node 会话中只重复执行下面这段，直到任务结束。</p>
-          <pre><code id="report-code" data-runtime="Node.js">{
-  const state = aion.status(receipt.dispatchId)
-  console.log(state.status, state.outcome, state.launch)
-  if (state.executionSucceeded) {
-    const result = aion.report(state.dispatchId)
-    console.log(result.status, result.completed_work, result.remaining_gaps, result.evidence)
-  }
-}</code></pre>
-          <p lang="en">Open the cited <code>magpie-sync.mjs</code>. The report should name the four events above and explain why <code>verified: true</code> can coexist with <code>hookActivation: "unverified"</code>.</p>
-          <p lang="zh-CN">打开报告引用的 <code>magpie-sync.mjs</code>。报告应列出上面四种事件，并解释为什么 <code>verified: true</code> 和 <code>hookActivation: "unverified"</code> 能同时成立。</p>
-        </details>
-        <details>
-          <summary><span lang="en">Check a launch or recover a missing result</span><span lang="zh-CN">核对启动参数，排查未返回的任务</span></summary>
-          <p lang="en">If a launch times out, check Orca history before retrying. Set <code>ID</code> to the saved dispatch ID. Check <code>requested</code> against <code>effective</code> for the agent, model and effort.</p>
-          <p lang="zh-CN">启动超时先查 Orca 历史，避免重复派发。将 <code>ID</code> 设为已保存的派发编号，逐项核对 <code>requested</code> 与 <code>effective</code> 中的智能体、模型和推理强度。</p>
-          <pre><code>orca orchestration worker-show <span>--dispatch</span> "$ID" <span>--full</span> <span>--json</span></code></pre>
-          <p lang="en">Check <code>status(id).executionSucceeded</code> before calling <code>report(id)</code>. The report can still say <code>partial</code> or <code>blocked</code>. Inspect <code>remaining_gaps</code> and verify the files in <code>evidence</code>. AION keeps the launch receipt at <code>.aion/memory/&lt;dispatchId&gt;.json</code> and records events in <code>.aion/trace.md</code>.</p>
-          <p lang="zh-CN">确认 <code>status(id).executionSucceeded</code> 后再调用 <code>report(id)</code>。任务运行成功，报告仍可能是 <code>partial</code> 或 <code>blocked</code>。查看 <code>remaining_gaps</code>，逐一核实 <code>evidence</code> 文件。启动回执在 <code>.aion/memory/&lt;dispatchId&gt;.json</code>，事件记录在 <code>.aion/trace.md</code>。</p>
-        </details>
-      </section>
-
-      <section id="review" aria-labelledby="review-title">
-        <h3 id="review-title"><span lang="en">What earns approval?</span><span lang="zh-CN">什么情况下可以通过审查？</span></h3>
-        <p lang="en">The host sends the same task and amendments to two independent Orca reviewers, keeping both dispatch IDs. When AION tracks an exploration, it checks the revision of that exploration. The host must also keep the code, data and scoring rules fixed for both reviewers.</p>
-        <p lang="zh-CN">主智能体通过 Orca 将同一任务和相同的需求修订交给两名独立审查者，保存各自的派发编号。对已跟踪的任务，AION 会核对探索记录的版本。主智能体还要确保两人看到同一份代码、数据和评分规则。</p>
-        <div class="review-pair">
-          <div>
-            <strong>ts-critic</strong>
-            <p lang="en">Checks the time split, available observations, baselines, metrics and reproducibility.</p>
-            <p lang="zh-CN">核对时序划分、当时可见的观测、对照方法、评估指标和复现证据。</p>
-          </div>
-          <div>
-            <strong>c-critic</strong>
-            <p lang="en">Reconstructs the request from the original brief and artifacts with minimal prior context. Looks for missing requirements and unsupported conclusions.</p>
-            <p lang="zh-CN">从原始需求与实际产物独立复核，尽量少读先前讨论，检查遗漏的要求和缺乏证据的结论。</p>
-          </div>
-        </div>
-        <p lang="en"><code>review(tsId, coldId)</code> requires both reviewers to return <code>allow-stop</code>. Otherwise, the host follows the decision, carries both sets of objections in <code>handoff</code> and requests a recheck. A cold-review blocker sends the task back to requirements analysis.</p>
-        <p lang="zh-CN"><code>review(tsId, coldId)</code> 要求双方都给出 <code>allow-stop</code>。未通过时，主智能体按裁决继续，保留 <code>handoff</code> 中双方的异议，修正后再复核。独立终审发现阻断项时，任务回到需求分析。</p>
-        <details>
-          <summary><span lang="en">When does an exploration pause or run out of rounds?</span><span lang="zh-CN">怎样暂停探索？轮次用完后怎么办？</span></summary>
-          <p lang="en">If an external goal closes with work outstanding, the host sends three actions to <code>explore(event)</code>. Use <code>close</code> to start follow-up work, <code>report</code> to record the current round’s strategy and evidence, then <code>advance</code> to evaluate progress. A missing report or repeated evidence counts as stagnation. A reported metric must also improve on the previous best.</p>
-          <p lang="zh-CN">外部目标结束后仍有问题待验证时，主智能体向 <code>explore(event)</code> 传入三个动作。先用 <code>close</code> 启动后续探索，每轮用 <code>report</code> 记录策略与证据，再用 <code>advance</code> 评估进展。缺少报告或重复使用证据都算停滞。提供指标时，还要优于此前的最佳值。</p>
-          <p lang="en">The consecutive stagnation limits are 2 for LIGHT, 3 for MEDIUM and 5 for FULL. A positive <code>max_rounds</code> sets a separate cap. Exhaustion requires an explicit <code>reopen</code> to keep exploring. Approval still requires review. Use <code>/aion pause</code> and <code>/aion resume</code> in the bound session.</p>
-          <p lang="zh-CN">LIGHT、MEDIUM、FULL 分别允许连续停滞 2、3、5 轮，正数 <code>max_rounds</code> 另设总轮次上限。用完预算后，继续探索需要明确执行 <code>reopen</code>，通过审查仍需双审。绑定会话可用 <code>/aion pause</code> 和 <code>/aion resume</code> 暂停或恢复。</p>
-        </details>
-        <details>
-          <summary><span lang="en">How project memory informs rule changes · RSI</span><span lang="zh-CN">如何根据项目记忆改进规则 · RSI</span></summary>
-          <p lang="en"><code>reflect({task_id, entries})</code> records outcomes in <code>.aion/memory/</code>. AION groups failures by root cause and scope. A proposal opens after one task with a blocker, two with high severity, three with medium severity or five with low severity. Repeating a task does not raise the count.</p>
-          <p lang="zh-CN"><code>reflect({task_id, entries})</code> 把结果记入 <code>.aion/memory/</code>。AION 按根因和影响范围归类失败。阻断级问题出现 1 次即可提出改进，高、中、低严重度分别需要 2、3、5 个不同任务。同一任务重复失败只计一次。</p>
-          <p lang="en">Submit trials with <code>reflect({task_id, trials})</code>. Two later tasks must test the same proposal, metric and direction with separate evidence. If both beat their baselines, the proposal becomes <code>recommended</code>. Otherwise it becomes <code>deprecated</code>. Read the result with <code>reflect()</code>. Adoption requires separate authorization.</p>
-          <p lang="zh-CN">用 <code>reflect({task_id, trials})</code> 提交验证结果。后续两个独立任务要使用同一提案、指标和优化方向，证据不能复用。两次都优于各自基线才标为 <code>recommended</code>，否则标为 <code>deprecated</code>。用 <code>reflect()</code> 查看结果，正式采纳仍需另行授权。</p>
-        </details>
-        <footer class="guide-index">
-          <a href="https://github.com/ztxtech/aion/blob/Orca/docs/HOST.md"><span lang="en">Host guide</span><span lang="zh-CN">宿主指南</span></a>
-          <a href="https://github.com/ztxtech/aion/blob/Orca/scripts/orca.mjs">orca.mjs</a>
-          <a href="https://github.com/ztxtech/aion/blob/Orca/scripts/review.mjs">review.mjs</a>
-          <a href="https://github.com/ztxtech/aion/blob/Orca/scripts/reflect.mjs">reflect.mjs</a>
-          <a href="https://www.npmjs.com/package/@ztxtech/aion">npm</a>
-        </footer>
-      </section>
-    </div>
-  </article>
-
-  <section class="hero is-small" id="paper">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Historical OpenCode architecture</h2>
-        <p class="has-text-centered">The video and diagrams below describe the original implementation on the <a href="https://github.com/ztxtech/aion/tree/master">master branch</a>.</p>
-
-        <div class="yt-embed-wrap">
-          <iframe
-            src="https://www.youtube.com/embed/UJ5yINWyHzE"
-            title="AION — Full Clinical Demo"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-
+        <p class="retry"><span lang="en">Rework if either objects</span><span lang="zh-CN">有异议则返工</span></p>
       </div>
-    </div>
-  </section>
-
-  <section class="hero is-small is-light">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Original OpenCode workflow</h2>
-        <p class="workflow-kicker has-text-centered">Finite-state execution with iterative refinement and dual-review gates</p>
-        
-        <div class="mermaid-container">
-          <pre class="mermaid">
-%%{init: {'theme': 'base', 'flowchart': { 'useMaxWidth': true, 'htmlLabels': false, 'curve': 'basis', 'nodeSpacing': 80, 'rankSpacing': 90, 'padding': 20 }, 'themeVariables': { 'primaryColor': '#ffffff', 'primaryTextColor': '#1e293b', 'primaryBorderColor': '#7C3AED', 'lineColor': '#94a3b8', 'secondaryColor': '#f8fafc', 'tertiaryColor': '#f1f5f9', 'fontFamily': 'Inter, sans-serif', 'fontSize': '15px' }}}%%
-flowchart LR
-    classDef default fill:#ffffff,stroke:#7C3AED,stroke-width:2px,color:#1e293b,rx:6px,ry:6px
-    classDef task fill:#ffffff,stroke:#7C3AED,stroke-width:3px,color:#1e293b
-    classDef review fill:#fffbeb,stroke:#f59e0b,stroke-width:3px,color:#1e293b
-    classDef pass fill:#ecfdf5,stroke:#10b981,stroke-width:2px,color:#047857
-    classDef fail fill:#fef2f2,stroke:#ef4444,stroke-width:2px,color:#dc2626
-    classDef rebuttal fill:#fff7ed,stroke:#f97316,stroke-width:2px,color:#c2410c
-    classDef loop fill:#f8fafc,stroke:#8B5CF6,stroke-width:2px,color:#7C3AED,stroke-dasharray: 5 5
-
-    A["01 Task"] --> B["02 Info"]
-    B --> C["03 Run"]
-    C --> D{"04 Review"}
-    
-    D -->|PASS| E["Done"]
-    D -->|FAIL| F["Fix"]
-    
-    F --> G["Loop"]
-    G -.-> B
-    G -.-> C
-    
-    class A,B,C task
-    class D review
-    class E pass
-    class F fail
-    class G loop
-    
-    style A width:90px
-    style B width:90px
-    style C width:90px
-    style D width:120px
-    style E width:80px
-    style F width:80px
-    style G width:80px
-          </pre>
-        </div>
-        
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-four-fifths">
-            <div class="content has-text-justified">
-              <p>
-                The <strong>AION workflow</strong> operates as a finite-state machine with mandatory dual-review gates. After <strong>Task Analysis</strong> and <strong>Information</strong> collection, the <strong>coder</strong> runs experiments. Every output must pass both <strong>ts-critic</strong> (time-series expert + Pareto governance) and <strong>c-critic</strong> (final minimal-context cold-start critique). On <span class="workflow-pass"><strong>Pass</strong></span>, the system finalizes with memory sync and trace logging. On <span class="workflow-fail"><strong>Fail</strong></span>, the <strong>rebuttal protocol</strong> triggers, and the system loops back to gather more evidence or refine the experiment. No output leaves the system without passing layered critics.
-              </p>
-            </div>
+    </figure>
+    <section id="setup">
+      <h2><span lang="en">Start a research task</span><span lang="zh-CN">开始一次研究</span></h2>
+      <p class="requirements">Node.js 20+ · npm · POSIX shell · <a href="https://github.com/yetone/magpie">Magpie</a> (library project) · <a href="https://github.com/stablyai/orca">Orca CLI</a></p>
+      <div class="steps">
+        <div>
+          <h3><span lang="en">1. Open your project in Orca</span><span lang="zh-CN">1. 用 Orca 打开项目</span></h3>
+          <p lang="en">Run in the project root. Check the four hooks in Magpie → Library → Projects.</p>
+          <p lang="zh-CN">在项目根目录运行以下命令，再到 Magpie → Library → Projects 核对四个 Hook。</p>
+          <div class="terminal">
+            <div class="toolbar">Shell <button type="button" data-copy="init-code" aria-live="polite" hidden></button></div>
+            <pre><code id="init-code">npx @ztxtech/aion init --dry-run
+npx @ztxtech/aion init</code></pre>
           </div>
+        </div>
+        <div>
+          <h3><span lang="en">2. Ask the lead agent</span><span lang="zh-CN">2. 把问题交给主智能体</span></h3>
+          <p lang="en">Start a fresh Codex or Claude Code session with project hooks enabled. Check for AION at SessionStart.</p>
+          <p lang="zh-CN">启用项目 Hook，新开 Codex 或 Claude Code 会话，确认 SessionStart 显示 AION。</p>
+          <blockquote lang="en">Use AION to compare 24 h and 96 h input windows at the same forecast origins. Dispatch a second agent through Orca to check the data split.</blockquote>
+          <blockquote lang="zh-CN">用 AION 在相同预测起点上比较 24 小时和 96 小时输入窗口，再通过 Orca 派另一个智能体复核数据切分。</blockquote>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Architecture Overview -->
-  <section class="hero is-small">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">OpenCode component overview</h2>
-        
-        <div class="architecture-diagram horizontal-diagram">
-          <div class="layer task-layer">
-            <div class="layer-header">
-              <span class="layer-title">Agents</span>
-            </div>
-            <div class="layer-content">
-              <span class="layer-desc">Routing, requirements, implementation, and delivery</span>
-            </div>
-          </div>
-
-          <div class="layer workspace-layer">
-            <div class="layer-header">
-              <span class="layer-title">Native Skills</span>
-            </div>
-            <div class="layer-content">
-              <span class="layer-desc">Search, planning, time series, experiments, reports, and safety</span>
-            </div>
-          </div>
-
-          <div class="layer execution-layer">
-            <div class="layer-header">
-              <span class="layer-title">Protocols & Memory</span>
-            </div>
-            <div class="layer-content">
-              <span class="layer-desc">Runtime coordination and evidence continuity</span>
-            </div>
-          </div>
-
-          <div class="layer review-layer">
-            <div class="layer-header">
-              <span class="layer-title">Review & Runner Gates</span>
-            </div>
-            <div class="layer-content">
-              <span class="layer-desc">Critic approval plus fail-closed CLI evidence checks</span>
-            </div>
-          </div>
-        </div>
-        
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-four-fifths">
-            <div class="content has-text-justified">
-              <p>
-                AION is described by concrete components rather than fixed architectural layers: named agents own work, native skills load only when needed, protocols and memory preserve execution state, and critic plus runner gates verify the result before delivery.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Key Components -->
-  <section class="hero is-small is-light">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">OpenCode components</h2>
-        <hr class="aion-section-divider">
-        
-        <div class="columns is-multiline">
-          <div class="column is-one-third">
-            <div class="component-card">
-              <div class="component-icon">
-                <i class="fas fa-robot"></i>
-              </div>
-              <h3 class="component-title">6 Specialized Agents</h3>
-              <p class="component-desc">Main orchestrator, requirements analyst, information collector, coder, ts-critic, and c-critic with strict governance hierarchy.</p>
-            </div>
-          </div>
-          
-          <div class="column is-one-third">
-            <div class="component-card">
-              <div class="component-icon">
-                <i class="fas fa-toolbox"></i>
-              </div>
-              <h3 class="component-title">Native OpenCode Skills</h3>
-              <p class="component-desc">Task-aware capabilities load only when needed for search, planning, time-series analysis, experiments, reports, safety, and document input.</p>
-            </div>
-          </div>
-          
-          <div class="column is-one-third">
-            <div class="component-card">
-              <div class="component-icon">
-                <i class="fas fa-file-contract"></i>
-              </div>
-              <h3 class="component-title">8 Runtime Protocols</h3>
-              <p class="component-desc">Dispatch, reportback, rebuttal, stop-go, lifecycle, memory-sync, runtime-events, and compaction protocols.</p>
-            </div>
-          </div>
-          
-          <div class="column is-one-third">
-            <div class="component-card">
-              <div class="component-icon">
-                <i class="fas fa-check-double"></i>
-              </div>
-              <h3 class="component-title">5 Evaluation Contracts</h3>
-              <p class="component-desc">Test suites, graders, scorecards, regression matrices, and release gates for quality assurance.</p>
-            </div>
-          </div>
-          
-          <div class="column is-one-third">
-            <div class="component-card">
-              <div class="component-icon">
-                <i class="fas fa-brain"></i>
-              </div>
-              <h3 class="component-title">Memory & Trace</h3>
-              <p class="component-desc">Per-task execution traces and cross-task persistent memory with context snapshots and decision logs.</p>
-            </div>
-          </div>
-          
-          <div class="column is-one-third">
-            <div class="component-card">
-              <div class="component-icon">
-                <i class="fas fa-infinity"></i>
-              </div>
-              <h3 class="component-title">Original OpenCode host</h3>
-              <p class="component-desc">The original implementation extended OpenCode with time-series-specific governance, skills and safety gates.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Governance -->
-  <section class="hero is-small">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Original OpenCode governance</h2>
-        <div class="columns is-centered">
-          <div class="column is-full">
-            <div class="governance-hierarchy horizontal-diagram">
-              <div class="governance-level">
-                <span class="governance-label">c-critic</span>
-                <span class="governance-desc">Final minimal-context cold-start critique — ultimate authority</span>
-              </div>
-              <div class="governance-level">
-                <span class="governance-label">ts-critic</span>
-                <span class="governance-desc">Time-series expert + Pareto governance — highest gate</span>
-              </div>
-              <div class="governance-level">
-                <span class="governance-label">Main Agent</span>
-                <span class="governance-desc">Orchestration and dispatch — no closeout authority above critics</span>
-              </div>
-              <div class="governance-level">
-                <span class="governance-label">Other Subagents</span>
-                <span class="governance-desc">Requirements analyst, information collector, coder</span>
-              </div>
-            </div>
-            
-            <div class="content has-text-justified mt-5">
-              <p>
-                The main agent owns <strong>dispatch and execution</strong>, but does <strong>not</strong> own closeout authority above the critics. In blocker judgment, rebuttal verdicts, route rollback, stop-go, and final-delivery decisions: <code>c-critic > ts-critic > main agent > other subagents</code>.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BibTeX -->
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <div class="bibtex-header">
-        <h2 class="title">BibTeX</h2>
-        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-          <i class="fas fa-copy"></i>
-          <span class="copy-text">Copy</span>
-        </button>
-      </div>
+      <nav>
+        <a lang="en" href="https://github.com/ztxtech/aion/blob/Orca/README.md#quick-start">Setup &amp; modes ↗</a>
+        <a lang="zh-CN" href="https://github.com/ztxtech/aion/blob/Orca/README.zh-CN.md#快速开始">安装与模式切换 ↗</a>
+        <a id="worker-example" href="https://github.com/ztxtech/aion/blob/Orca/docs/HOST.md#run-one-worker-with-orca"><span lang="en">Orca dispatch example</span><span lang="zh-CN">Orca 派发示例</span> ↗</a>
+      </nav>
+    </section>
+    <details id="BibTeX">
+      <summary>BibTeX</summary>
+      <button type="button" data-copy="bibtex-code" aria-live="polite" hidden></button>
       <pre id="bibtex-code"><code>@misc{zhan2026aion,
   title={AION: Next-Generation Tasks and Practical Harness for Time Series},
   author={Tianxiang Zhan and Xiaobao Song and Tong Guan and Shirui Pan and Ming Jin},
@@ -701,32 +234,12 @@ flowchart LR
   archivePrefix={arXiv},
   url={https://arxiv.org/abs/2605.25045}
 }</code></pre>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content has-text-centered">
-            <div class="footer-links">
-              <a href="https://github.com/ztxtech/aion" target="_blank"><i class="fab fa-github"></i></a>
-              <a href="https://arxiv.org/abs/2605.25045" target="_blank"><i class="ai ai-arxiv"></i></a>
-              <a href="https://deepwiki.com/ztxtech/aion" target="_blank"><i class="fas fa-book"></i></a>
-            </div>
-            <p class="mt-4">
-              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>.
-              <br>
-              Licensed under <a href="https://opensource.org/licenses/MIT" target="_blank">MIT License</a>.
-            </p>
-            <p class="mt-2">
-              <strong>AION</strong> — <em>Next Generation Tasks and Practical Harness for Time Series</em>
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+    </details>
+  </main>
+  <footer>
+    <a href="https://deepwiki.com/ztxtech/aion">DeepWiki</a>
+    <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>
+    <a href="https://opensource.org/licenses/MIT">MIT</a>
   </footer>
-
 </body>
 </html>
