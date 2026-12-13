@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">AION · Did your forecast see the future?</title>
+  <desc id="desc">Values 18, 20 and 22 yield forecasts of 24 and 26. Changing a hidden observation from 24 to 25 moves the second prediction to 27 only on the path that reads that observation.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#11152c"/>
+      <stop offset="1" stop-color="#24174b"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#9880ff" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#9880ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v630H0z"/>
+  <g font-family="Helvetica Neue, Arial, sans-serif" fill="#faf9ff">
+    <circle cx="87" cy="68" r="28" fill="#8556ed"/>
+    <path d="M87 68c-22-27-22 27 0 0s22 27 0 0" fill="none" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="129" y="80" font-size="36" font-weight="700" letter-spacing="2">AION</text>
+    <text x="1140" y="77" text-anchor="end" font-size="24" fill="#d3c9fa">Time-series research for AI agents</text>
+    <text x="58" y="164" font-size="61" font-weight="700" letter-spacing="-1.8">Did your forecast see the future?</text>
+    <text x="62" y="212" font-size="28" fill="#d3c9fa">Change a hidden observation from 24 to 25. Keep the forecast origin fixed.</text>
+    <g fill="none" stroke="#a9a4e5" stroke-opacity=".19">
+      <path d="M80 306H905M80 358H905M80 410H905M80 462H905M80 514H905"/>
+    </g>
+    <path fill="url(#area)" d="M90 514L290 462 490 410V530H90Z"/>
+    <path d="M490 263V530" stroke="#a896f1" stroke-width="2" stroke-dasharray="5 7"/>
+    <g font-size="18" letter-spacing="2.5" font-weight="600" fill="#beb0ee">
+      <text x="90" y="282">OBSERVED</text>
+      <text x="513" y="282">FORECAST</text>
+    </g>
+    <g stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M90 514L290 462 490 410" stroke="#c2b3ff"/>
+      <path d="M490 410L690 358 890 306" stroke="#58e7d2"/>
+      <path d="M690 358L890 280" stroke="#ffad82" stroke-dasharray="9 12"/>
+    </g>
+    <g stroke="#171634" stroke-width="4" fill="#c2b3ff">
+      <circle cx="90" cy="514" r="10"/><circle cx="290" cy="462" r="10"/><circle cx="490" cy="410" r="10"/>
+      <circle cx="690" cy="358" r="10" fill="#58e7d2"/><circle cx="890" cy="306" r="10" fill="#58e7d2"/>
+      <circle cx="890" cy="280" r="10" fill="#ffad82"/>
+    </g>
+    <g font-size="24" font-weight="600">
+      <text x="77" y="487">18</text><text x="276" y="435">20</text><text x="447" y="395">22</text>
+      <text x="679" y="402">24</text>
+      <text x="920" y="282" fill="#ffad82">27 · Reads future</text>
+      <text x="920" y="328" fill="#58e7d2">26 · History only</text>
+    </g>
+    <g fill="#d3c9fa" font-family="Menlo, monospace" font-size="22" text-anchor="middle">
+      <text x="90" y="571">t−2</text><text x="290" y="571">t−1</text><text x="490" y="571">t</text>
+      <text x="690" y="571">t+1</text><text x="890" y="571">t+2</text>
+    </g>
+  </g>
+</svg>

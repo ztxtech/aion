@@ -4,22 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
-  <meta name="title" content="AION: Next-Generation Tasks and Practical Harness for Time Series">
-  <meta name="description" content="AION is a time-series harness built on OpenCode that connects task specification, runtime execution, and result assessment into one stable process for next-generation time-series workloads.">
-  <meta name="keywords" content="time series, multi-agent, harness, forecasting, OpenCode, AI, machine learning, temporal reasoning">
+  <link rel="canonical" href="https://ztxtech.github.io/aion/">
+  <meta name="title" content="AION 2.0.0 | Time Series Research with Orca">
+  <meta name="description" content="Try a two-step forecast replay to spot data leakage, read the AION paper and set up AION 2.0.0 with Magpie project hooks and Orca workers.">
+  <meta name="keywords" content="AION, time series, forecasting, data leakage, Orca, Magpie, multi-agent research">
   <meta name="author" content="Tianxiang Zhan, Xiaobao Song, Tong Guan, Shirui Pan, Ming Jin">
   <meta name="robots" content="index, follow">
   <meta name="language" content="English">
   
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="AION Project">
-  <meta property="og:title" content="AION: Next-Generation Tasks and Practical Harness for Time Series">
-  <meta property="og:description" content="AION is a time-series harness with native skills, evidence-bound agents, critic gates, and a 20K startup context budget.">
-  <meta property="og:url" content="https://ztxtech.github.io/aion">
+  <meta property="og:title" content="AION 2.0.0 | Time Series Research with Orca">
+  <meta property="og:description" content="Can a hidden observation change a forecast? Try the replay, read the paper and set up AION with Orca.">
+  <meta property="og:url" content="https://ztxtech.github.io/aion/">
   <meta property="og:image" content="https://ztxtech.github.io/aion/static/images/social_preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="AION - Time Series Harness Preview">
+  <meta property="og:image:alt" content="A fixed-origin forecast stays at 26. A method using a hidden observation changes to 27.">
   <meta property="article:published_time" content="2026-05-01T00:00:00.000Z">
   <meta property="article:author" content="Tianxiang Zhan">
   <meta property="article:section" content="Research">
@@ -29,10 +30,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@ztxtech">
   <meta name="twitter:creator" content="@ztxtech">
-  <meta name="twitter:title" content="AION: Next-Generation Tasks and Practical Harness for Time Series">
-  <meta name="twitter:description" content="AION is a time-series harness with native skills, evidence-bound agents, critic gates, and a 20K startup context budget.">
+  <meta name="twitter:title" content="AION 2.0.0 | Time Series Research with Orca">
+  <meta name="twitter:description" content="Can a hidden observation change a forecast? Try the replay, read the paper and set up AION with Orca.">
   <meta name="twitter:image" content="https://ztxtech.github.io/aion/static/images/social_preview.png">
-  <meta name="twitter:image:alt" content="AION - Time Series Harness Preview">
+  <meta name="twitter:image:alt" content="A fixed-origin forecast stays at 26. A method using a hidden observation changes to 27.">
 
   <meta name="citation_title" content="AION: Next-Generation Tasks and Practical Harness for Time Series">
   <meta name="citation_author" content="Zhan, Tianxiang">
@@ -51,10 +52,9 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://ajax.googleapis.com">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
-  <title>AION: Next-Generation Tasks and Practical Harness for Time Series | Academic Research</title>
+  <title>AION 2.0.0 | Time Series Research with Orca</title>
   
   <link rel="icon" type="image/svg+xml" href="static/images/aion-logo.svg">
   <link rel="apple-touch-icon" href="static/images/aion-logo.svg">
@@ -74,7 +74,6 @@
   
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="static/js/fontawesome.all.min.js"></script>
   <script defer src="static/js/bulma-carousel.min.js"></script>
   <script type="module">
@@ -101,7 +100,6 @@
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
     "headline": "AION: Next-Generation Tasks and Practical Harness for Time Series",
-    "description": "AION is a time-series harness with native skills, evidence-bound agents, critic gates, and a 20K startup context budget.",
     "author": [
       {"@type": "Person", "name": "Tianxiang Zhan"},
       {"@type": "Person", "name": "Xiaobao Song"},
@@ -111,10 +109,10 @@
     ],
     "datePublished": "2026-05-01",
     "publisher": {"@type": "Organization", "name": "arXiv"},
-    "url": "https://ztxtech.github.io/aion",
+    "url": "https://ztxtech.github.io/aion/",
     "image": "https://ztxtech.github.io/aion/static/images/social_preview.png",
     "keywords": ["time series", "multi-agent", "harness", "forecasting", "AI"],
-    "abstract": "AION is a time-series harness built on OpenCode that connects task specification, runtime execution, and result assessment into one stable process.",
+    "description": "The AION paper describes how to specify time-series tasks, run experiments and assess results.",
     "isAccessibleForFree": true,
     "license": "https://opensource.org/licenses/MIT"
   }
@@ -171,6 +169,9 @@
             <div class="column has-text-centered">
               <div class="publication-links">
                 <span class="link-block">
+                  <a href="#replay" class="button is-normal is-rounded is-dark">Try forecast replay</a>
+                </span>
+                <span class="link-block">
                   <a href="https://arxiv.org/pdf/2605.25045.pdf" target="_blank"
                      class="external-link button is-normal is-rounded is-dark">
                     <span class="icon"><i class="fas fa-file-pdf"></i></span>
@@ -181,7 +182,7 @@
                   <a href="https://github.com/ztxtech/aion" target="_blank"
                      class="external-link button is-normal is-rounded is-dark">
                     <span class="icon"><i class="fab fa-github"></i></span>
-                    <span>Code</span>
+                    <span>Star on GitHub</span>
                   </a>
                 </span>
                 <span class="link-block">
@@ -195,7 +196,7 @@
                   <a href="https://deepwiki.com/ztxtech/aion" target="_blank"
                      class="external-link button is-normal is-rounded is-dark">
                     <span class="icon"><i class="fas fa-book"></i></span>
-                    <span>Docs</span>
+                    <span>DeepWiki</span>
                   </a>
                 </span>
               </div>
@@ -206,11 +207,55 @@
     </div>
   </section>
 
-  <!-- Quick Start -->
+  <section class="section replay" id="replay" aria-labelledby="replay-title">
+    <div class="container">
+      <h2 class="title is-3 has-text-centered" id="replay-title">Can a forecast see the future?</h2>
+      <p>At the forecast origin, only <strong>[18, 20, 22]</strong> is visible. Continue the +2 trend for two steps. Both predictions are due before the next observation arrives.</p>
+      <div class="quick-start-card">
+        <p>With a hidden value of <strong>24</strong>, both methods predict <strong>[24, 26]</strong>.</p>
+        <div id="replay-control" hidden>
+          <label for="hidden-value">Change the first hidden observation</label>
+          <input type="range" min="18" max="30" value="25" id="hidden-value">
+        </div>
+        <p>First hidden observation <strong id="actual">25</strong></p>
+        <table aria-label="Two-step forecast replay">
+          <thead><tr><th scope="col">Method</th><th scope="col">Step 1</th><th scope="col">Step 2</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fixed origin</th><td>24</td><td>26</td></tr>
+            <tr><th scope="row">Uses hidden value + 2</th><td>24</td><td id="leaked">27</td></tr>
+          </tbody>
+        </table>
+        <p role="status" id="replay-status">Step 2 changes from 26 to 27. The second method uses future data.</p>
+      </div>
+      <p>Exact replay holds every other input fixed. In a deterministic forecast, any change flags sensitivity to the hidden value. A rolling forecast can use that observation once it arrives.</p>
+      <p>Toy example · No backend or model loading · <a href="https://github.com/ztxtech/aion/blob/Orca/example/forecast-replay.mjs">View the JavaScript example</a></p>
+    </div>
+  </section>
+
   <section class="hero is-small">
     <div class="hero-body">
       <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Quick Start</h2>
+        <h2 class="title is-3 has-text-centered">Start with AION 2.0.0 and Orca</h2>
+        <div class="columns is-centered">
+          <div class="column is-four-fifths">
+            <div class="quick-start-card content">
+              <p>Use Node.js 20+, npm, a POSIX shell and Magpie with project library support. From your project root, preview the Magpie project hooks, then run the second command to install them.</p>
+              <pre><code>npx @ztxtech/aion init --dry-run
+npx @ztxtech/aion init</code></pre>
+              <p>Choose your host. By default, setup targets both Codex and Claude Code. Add <strong>--agents codex</strong> or <strong>--agents claude</strong> to both commands to select one. Your host directs the research and Orca runs the workers.</p>
+              <p><a href="https://www.npmjs.com/package/@ztxtech/aion">npm package</a> · <a href="https://github.com/ztxtech/aion/blob/Orca/docs/HOST.md">Host guide</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Historical OpenCode architecture</h2>
+        <p class="has-text-centered">The video and diagrams below describe the original implementation on the <a href="https://github.com/ztxtech/aion/tree/master">master branch</a>.</p>
 
         <div class="yt-embed-wrap">
           <iframe
@@ -223,27 +268,6 @@
             referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
 
-        <div class="columns is-centered">
-          <div class="column is-four-fifths">
-            <div class="quick-start-card">
-              <div class="content">
-                <h4 class="subtitle">1. Install OpenCode</h4>
-                <pre><code>curl -fsSL https://opencode.ai/install | bash</code></pre>
-                
-                <h4 class="subtitle">2. Add AION to Your Project</h4>
-                <pre><code>cd your-project
-git clone https://github.com/ztxtech/aion.git .opencode</code></pre>
-                
-                <h4 class="subtitle">3. Run</h4>
-                <pre><code>bash cli.sh</code></pre>
-                
-                <p class="is-size-6 has-text-grey-dark mt-3 mb-2">Or run manually:</p>
-                <pre><code>opencode run --agent agent "Read the root task files and the .opencode contract first, then complete the task end-to-end."</code></pre>
-                
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -426,8 +450,8 @@ flowchart LR
               <div class="component-icon">
                 <i class="fas fa-infinity"></i>
               </div>
-              <h3 class="component-title">Built on OpenCode</h3>
-              <p class="component-desc">Extends the OpenCode AI coding agent with time-series-specific governance, skills, and safety gates.</p>
+              <h3 class="component-title">Original OpenCode host</h3>
+              <p class="component-desc">The original implementation extended OpenCode with time-series-specific governance, skills and safety gates.</p>
             </div>
           </div>
         </div>

@@ -329,6 +329,67 @@ body {
   line-height: 1.6;
 }
 
+.replay {
+  background: linear-gradient(135deg, #f5f3ff, var(--background-secondary));
+  padding: 2rem 1rem;
+}
+
+.replay .container {
+  max-width: 46rem;
+}
+
+.replay .quick-start-card,
+.replay table {
+  margin: 1.25rem 0;
+}
+
+.replay p + p,
+#replay-control {
+  margin-top: 1rem;
+}
+
+.replay input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  cursor: pointer;
+  accent-color: var(--primary-color);
+}
+
+.replay table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.replay th,
+.replay td {
+  padding: .5rem .25rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.replay th:not(:first-child),
+.replay td {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.replay td,
+#actual {
+  color: var(--primary-hover);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+#leaked {
+  background: #f5f3ff;
+}
+
+.replay a,
+.quick-start-card a {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
 /* Quick Start */
 .quick-start-card {
   background: var(--background-primary);
@@ -959,6 +1020,15 @@ code {
 }
 
 @media screen and (max-width: 480px) {
+  .quick-start-card {
+    padding: 1rem;
+  }
+
+  .quick-start-card pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
   .publication-title {
     font-size: 1.75rem !important;
   }
@@ -967,9 +1037,22 @@ code {
     padding: 1.5rem 0.75rem;
   }
   
-  .link-block {
-    display: block;
-    margin-bottom: 0.5rem;
+  .publication-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .publication-links .link-block:first-child {
+    grid-column: span 2;
+  }
+
+  .publication-links .button {
+    margin: 0 !important;
+    padding: 0.5rem !important;
+    height: 100%;
+    min-height: 2.75rem;
+    white-space: normal;
   }
   
   .button {

@@ -1,5 +1,21 @@
 window.HELP_IMPROVE_VIDEOJS = false;
 
+const hiddenValue = document.getElementById('hidden-value');
+
+function replayForecast() {
+    const actual = hiddenValue.valueAsNumber;
+    const second = actual + 2;
+    document.getElementById('actual').textContent = actual;
+    document.getElementById('leaked').textContent = second;
+    document.getElementById('replay-status').textContent = second === 26
+        ? 'Both methods predict 26 at step 2. Try another value to expose the leak.'
+        : `Step 2 changes from 26 to ${second}. The second method uses future data.`;
+}
+
+hiddenValue.addEventListener('input', replayForecast);
+replayForecast();
+document.getElementById('replay-control').hidden = false;
+
 // Copy BibTeX to clipboard
 function copyBibTeX() {
     const bibtexElement = document.getElementById('bibtex-code');
@@ -76,7 +92,7 @@ function setupScrollAnimations() {
     });
 }
 
-$(document).ready(function() {
+document.addEventListener('DOMContentLoaded', function() {
     // Initialize scroll animations
     setupScrollAnimations();
     

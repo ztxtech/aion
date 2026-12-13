@@ -1,21 +1,26 @@
-<p align="center">
-  <img src="docs/static/images/aion-banner.gif" alt="AION — Time-Series Harness" width="100%"/>
-</p>
+# AION · Time-series research for AI agents
 
-<h1 align="center">
-  <img src="https://img.shields.io/badge/AION-Time_Series_Harness-7C3AED?style=for-the-badge&logo=openai&logoColor=white" alt="AION" />
-</h1>
+**[Try the forecast replay](https://ztxtech.github.io/aion/#replay)** · [Quick start](#quick-start) · [npm](https://www.npmjs.com/package/@ztxtech/aion) · [Paper](https://arxiv.org/abs/2605.25045) · [简体中文](README.zh-CN.md)
 
-<p align="center">
-  <a href="README.md"><strong>English</strong></a> ·
-  <a href="README.zh-CN.md"><strong>简体中文</strong></a>
-</p>
+AION helps your agent investigate data leakage, compare forecasts on the same samples and keep a record of which hypotheses survived. Your agent chooses the next experiment. Orca runs the workers and independent reviewers.
 
-## AION on Orca
+## Can a forecast see the future?
 
-**Use the CLI to initialize a project and change AION settings.** Keep working in your usual agent or harness. It chooses when to load a protocol, look for evidence, compare hypotheses or request a review. Orca runs the workers. AION registers four project hooks with Magpie.
+Two methods predict **24, 26** from the same history. One accidentally reads tomorrow's sales. Change that hidden observation from 24 to 25 and run both again. Only the faulty method changes its second prediction.
 
-### Initialize a project
+[![Changing tomorrow's hidden sales from 24 to 25 moves only the second prediction of the faulty method, from 26 to 27. Try the interactive example.](docs/static/images/social_preview.png)](https://ztxtech.github.io/aion/#replay)
+
+[Move the slider in your browser](https://ztxtech.github.io/aion/#replay) or run the [actual validator](example/forecast-replay.mjs) with just Node.js 20+. No model or API key is needed for the example.
+
+```sh
+git clone --depth 1 --branch Orca https://github.com/ztxtech/aion.git
+cd aion
+node example/forecast-replay.mjs
+```
+
+The second path reports `fixedOriginReplay[1] changed sales`. This is a clue to investigate. At a fixed origin both predictions must use only information available at that instant. A rolling forecast may use the observation after it arrives.
+
+## Quick start
 
 From the project root, use Node.js 20 or later, npm, a POSIX shell and a Magpie installation with `library project` support. Set `MAGPIE_BIN` if the executable is outside `PATH` and the default macOS app location.
 
@@ -67,7 +72,16 @@ When the host requests a worker, `dispatch` selects checks from its objective an
 
 `init` checks Magpie's export and project files. Actual events depend on host permissions and trust. Claude Code emitted all four events in an isolated test with scripted model responses. An untrusted Codex project disabled hooks. Trusted activation there remains unverified. Replay protection requires a stable `turn_id`, `prompt_id` or `event_id` within a session.
 
-In the source checkout, run `npm test` and `npm run test:magpie` for the [regression checks](.opencode/evals/regression-matrix.md). The following sections document the original OpenCode workflow.
+## Verify and contribute
+
+Run `npm test` in the checkout and `npm run test:magpie` with Magpie installed. The [regression matrix](.opencode/evals/regression-matrix.md#74-public-npm-release) covers the public npm package. The [host guide](docs/HOST.md) explains the 11 checks and how to choose them.
+
+Have a backtest that looks convincing until one input changes? [Share a minimal, synthetic example](https://github.com/ztxtech/aion/issues/new). Include the forecast origin, what was visible and what changed. If AION helps you catch a mistake, a GitHub star helps other researchers find it.
+
+The OpenCode plugin and `aion-ts` remain on [master](https://github.com/ztxtech/aion/tree/master). For the exact source of the npm release, see [v2.0.0](https://github.com/ztxtech/aion/tree/v2.0.0).
+
+<details>
+<summary>Historical reference · Original OpenCode workflow, examples and CLI</summary>
 
 ## News
 
@@ -186,7 +200,7 @@ AION organizes work through named agents, native OpenCode skills, runtime protoc
 
 ## 🚀 Quick Start
 
-These steps use the original OpenCode launcher. For the npm package, see [Initialize a project](#initialize-a-project).
+These steps use the original OpenCode launcher. For the npm package, see [Quick start](#quick-start).
 
 ### 0. Prerequisites
 
@@ -235,16 +249,7 @@ Supports **Claude / OpenAI / Codex / Copilot / Gemini** and any compatible endpo
 
 ### 3. Add AION to Your Project
 
-```bash
-# Option A: Clone into your project root
-cd your-project
-git clone https://github.com/ztxtech/aion.git .opencode
-
-# Option B: Download and extract
-curl -fsSL https://github.com/ztxtech/aion/archive/refs/heads/main.tar.gz | tar xz --strip-components=1
-mv aion-main/.opencode .opencode
-rm -rf aion-main
-```
+For the original file-based workflow, use a separate checkout of the [historical source](https://github.com/ztxtech/aion/tree/b0ca149347650e7064bf65c7a5b200268fc33744). For the OpenCode plugin, follow the [plugin installation guide](https://github.com/ztxtech/aion/tree/master#readme).
 
 ### 4. Run
 
@@ -459,7 +464,7 @@ Memory and git serve different purposes: memory handles abstract experience and 
 
 ## 📡 CLI Reference
 
-This section covers the original `cli.sh`. See [AION on Orca](#aion-on-orca) for `init` and `config`.
+This section covers the original `cli.sh`. See [Quick start](#quick-start) for `init` and `config`.
 
 `cli.sh` provides the public CLI entry point for OpenCode run or TUI execution with optional auto-continue.
 
@@ -520,6 +525,8 @@ AION is part of the time-series harness research ecosystem:
 - Built on [OpenCode](https://github.com/anomalyco/opencode) — open-source AI coding agent
 
 ---
+
+</details>
 
 ## 📝 Citation
 

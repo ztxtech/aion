@@ -1,5 +1,15 @@
 # Example
 
+## Replay a forecast
+
+Run `node example/forecast-replay.mjs` from the repository root with Node.js 20 or later. The example calls the real `checkForecast` function. It needs no packages, account, model or project setup.
+
+Both forecasts start from `[18, 20, 22]` and predict two more steps at once. Initially, tomorrow's hidden observation matches the prediction of 24. Both paths predict 26 for the second step, so their scores cannot expose the mistake. Change the hidden observation to 25. Only the path that reads it changes its prediction to 27.
+
+For your own model, keep the origin, inputs and randomness fixed. Investigate any difference. At a rolling origin, a newly observed value can legitimately affect the next forecast. [Try it in the browser](https://ztxtech.github.io/aion/#replay) or inspect the [validator](../scripts/forecast.mjs).
+
+## Research workspaces
+
 This directory contains ready-to-run example workspaces that demonstrate how AION operates on concrete time-series tasks.
 
 Each example is a self-contained scenario with its own task specification, data, and (where applicable) evaluation infrastructure. You can point AION at any example workspace and run it end-to-end.

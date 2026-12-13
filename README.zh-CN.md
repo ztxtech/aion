@@ -1,21 +1,26 @@
-<p align="center">
-  <img src="docs/static/images/aion-banner.gif" alt="AION — Time-Series Harness" width="100%"/>
-</p>
+# AION · 面向 AI 智能体的时间序列研究工具
 
-<h1 align="center">
-  <img src="https://img.shields.io/badge/AION-时间序列_Harness-7C3AED?style=for-the-badge&logo=openai&logoColor=white" alt="AION" />
-</h1>
+**[在线试试预测复测](https://ztxtech.github.io/aion/#replay)** · [快速开始](#快速开始) · [npm](https://www.npmjs.com/package/@ztxtech/aion) · [论文](https://arxiv.org/abs/2605.25045) · [English](README.md)
 
-<p align="center">
-  <a href="README.md"><strong>English</strong></a> ·
-  <a href="README.zh-CN.md"><strong>简体中文</strong></a>
-</p>
+AION 帮智能体排查数据泄漏，用同一批样本比较预测结果，记录哪些假设经得起验证。你常用的智能体决定下一步做什么实验，Orca 负责派发任务和独立审查。
 
-## 用 Orca 运行 AION
+## 怎样发现预测代码偷看了未来？
 
-**命令行只负责初始化项目和修改 AION 设置。** 你继续在常用的 Agent 或 Harness 里工作。何时读取协议、搜集证据、比较假设和安排审查，都由宿主决定。Orca 负责派发智能体。AION 只向 Magpie 注册四个项目 Hook。
+两种方法读入同一段历史，都预测明后两天的销量是 **24、26**。其中一种误用了明天的真实销量。只看得分分不出差别，改动这个本应不可见的数再跑一遍，问题就暴露了。
 
-### 初始化项目
+[![把明天的真实销量从 24 改成 25，只有错误方法对后天的预测从 26 变成 27。点击试用交互示例。](docs/static/images/social_preview.png)](https://ztxtech.github.io/aion/#replay)
+
+可以直接[在网页上拖动滑块](https://ztxtech.github.io/aion/#replay)，也可以在本地运行[调用真实检查函数的示例](example/forecast-replay.mjs)。示例只需 Node.js 20 或更高版本，无需模型和 API 密钥。
+
+```sh
+git clone --depth 1 --branch Orca https://github.com/ztxtech/aion.git
+cd aion
+node example/forecast-replay.mjs
+```
+
+第二种方法会提示 `fixedOriginReplay[1] changed sales`，说明第二步预测变了，值得排查。固定起点预测时，两步都只能用起点当时可见的信息。如果是滚动预测，新观测到达后就可以使用。
+
+## 快速开始
 
 需要 Node.js 20 或更高版本、npm、POSIX Shell，以及支持 `library project` 的 Magpie。如果 Magpie 命令不在 `PATH` 或 macOS 默认应用目录中，用 `MAGPIE_BIN` 指定可执行文件。在项目根目录运行以下命令。
 
@@ -67,7 +72,16 @@ const instructions = names.map(name => guide("checks", name));
 
 `init` 会回读 Magpie 导出内容和项目文件。Hook 实际触发取决于宿主权限和信任设置。隔离测试中，Claude Code 在模拟模型响应下触发了四个事件。Codex 对未信任的项目停用了 Hook，受信任状态下的触发仍待验证。识别重放消息需要同一会话内至少有一个稳定的 `turn_id`、`prompt_id` 或 `event_id`。
 
-在源码仓库里运行 `npm test` 和 `npm run test:magpie` 可以复查[验收矩阵](.opencode/evals/regression-matrix.md)。下文保留原版 OpenCode 工作流程，方便对照。
+## 验证和参与
+
+在源码仓库运行 `npm test`。安装 Magpie 后还可以运行 `npm run test:magpie`。[验收矩阵](.opencode/evals/regression-matrix.md#74-public-npm-release) 记录了 npm 回装结果，[宿主指南](docs/HOST.md) 列出了 11 类按需检查及使用方法。
+
+如果你也遇到过改一个输入就暴露问题的回测，欢迎[分享一个用模拟数据复现的最小例子](https://github.com/ztxtech/aion/issues/new)，写清预测起点、当时能看到的信息和变化的结果。如果 AION 帮你发现了问题，欢迎点个 Star，让更多研究者找到它。
+
+OpenCode 插件和 `aion-ts` 仍保留在 [master 分支](https://github.com/ztxtech/aion/tree/master)。npm 发布包对应的源码见 [v2.0.0 标签](https://github.com/ztxtech/aion/tree/v2.0.0)。
+
+<details>
+<summary>历史资料 · 原版 OpenCode 工作流、示例和命令行</summary>
 
 ## News
 
@@ -186,7 +200,7 @@ AION 通过专业化 agent、OpenCode 原生 skill、运行时协议、记忆文
 
 ## 🚀 快速开始
 
-这里介绍原版 OpenCode 启动方式。npm 包的用法请看[初始化项目](#初始化项目)。
+这里介绍原版 OpenCode 启动方式。npm 包的用法请看[快速开始](#快速开始)。
 
 ### 0. 环境前提
 
@@ -235,16 +249,7 @@ opencode    # 启动 TUI，然后按提示选择 provider 并认证
 
 ### 3. 将 AION 添加到你的项目
 
-```bash
-# 方式一：clone 到项目根目录
-cd your-project
-git clone https://github.com/ztxtech/aion.git .opencode
-
-# 方式二：下载并解压
-curl -fsSL https://github.com/ztxtech/aion/archive/refs/heads/main.tar.gz | tar xz --strip-components=1
-mv aion-main/.opencode .opencode
-rm -rf aion-main
-```
+原版文件式工作流可以单独检出[历史源码](https://github.com/ztxtech/aion/tree/b0ca149347650e7064bf65c7a5b200268fc33744)。使用 OpenCode 插件请参照[插件安装说明](https://github.com/ztxtech/aion/tree/master#readme)。
 
 ### 4. 运行
 
@@ -459,7 +464,7 @@ AION 维护两套互补的追踪系统：
 
 ## 📡 CLI 参考
 
-本节说明原版 `cli.sh`。`init` 和 `config` 的用法请看[用 Orca 运行 AION](#用-orca-运行-aion)。
+本节说明原版 `cli.sh`。`init` 和 `config` 的用法请看[快速开始](#快速开始)。
 
 `cli.sh` 提供公开 CLI 入口，用于 OpenCode 的 run 或 TUI 执行，并支持可选的自动续跑：
 
@@ -520,6 +525,8 @@ AION 是时间序列 harness 研究生态的一部分：
 - 基于 [OpenCode](https://github.com/anomalyco/opencode) — 开源 AI 编码 agent
 
 ---
+
+</details>
 
 ## 📝 引用
 
