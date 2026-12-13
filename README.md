@@ -30,6 +30,26 @@
 
 > **[AION 2.0](https://github.com/ztxtech/aion/releases/tag/v2.0.0)** · Magpie manages project hooks. Your main agent selects the research steps. Orca runs the workers and independent reviewers. The [OpenCode plugin](https://github.com/ztxtech/aion/tree/master) remains on `master`.
 
+## Try a forecast audit without setup
+
+Which history window wins? These synthetic absolute errors are for the same series, one hour ahead.
+
+| Forecast origin (UTC) | 24h | 96h |
+| --- | ---: | ---: |
+| Jan 2 00:00 | 10 | Insufficient history |
+| Jan 5 00:00 | 1 | 2 |
+| Jan 6 00:00 | 1 | 2 |
+
+The 96h window has a lower mean absolute error (MAE), 2 versus 4. It skips Jan 2, when the 24h window made its largest error. On Jan 5 and 6, **the 24h window has the lower MAE, 1 versus 2**.
+
+Read the [stand-alone audit checklist](https://github.com/ztxtech/aion/blob/Orca/skills/ztxtech-aion-forecast-audit/SKILL.md) or install it as an agent skill.
+
+```sh
+npx skills add ztxtech/aion --skill ztxtech-aion-forecast-audit
+```
+
+Give your agent both prediction files and the test schedule, then ask it to “use the AION forecast audit to list missing forecasts, report coverage by horizon and recompute MAE on shared forecasts.”
+
 ## How AION works
 
 Suppose a model performs better with 96 hours of history than with 24. The longer window may simply drop the hardest early examples. AION helps your agent check this before it credits the model.
