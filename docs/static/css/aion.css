@@ -58,6 +58,7 @@ header a, .publication nav a { color: var(--ink); }
 .authors { font-weight: 600; }
 .author-block { white-space: nowrap; }
 .authors + .authors { font-size: .9rem; font-weight: 400; color: var(--muted); }
+.publication p { margin-top: 1rem; text-wrap: balance; }
 sup { font-size: .7em; }
 main nav { justify-content: center; margin-top: 1.4rem; }
 .publication .start { padding: .65rem 1.1rem; color: white; background: var(--purple); border-radius: 10px; }
