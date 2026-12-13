@@ -11,6 +11,64 @@
   <a href="README.zh-CN.md"><strong>简体中文</strong></a>
 </p>
 
+## AION on Orca
+
+**Use the CLI to initialize a project and change AION settings.** Keep working in your usual agent or harness. It chooses when to load a protocol, look for evidence, compare hypotheses or request a review. Orca runs the workers. AION registers four project hooks with Magpie.
+
+### Initialize a project
+
+From the project root, use Node.js 20 or later, npm, a POSIX shell and a Magpie installation with `library project` support. Set `MAGPIE_BIN` if the executable is outside `PATH` and the default macOS app location.
+
+```sh
+npx @ztxtech/aion init --dry-run
+npx @ztxtech/aion init
+```
+
+The first command shows the proposed hooks without writing project files. The second targets both Codex and Claude Code. Add `--agents codex` or `--agents claude` to target one at a time. Repeating setup adds missing assignments and keeps existing findings, settings, instructions and skills. AION installs no Magpie skill or instruction.
+
+The project keeps its runtime under `.aion/runtime/` and its working memory under `.aion/memory/`. Clearing the npm cache leaves the hooks usable. They refer to absolute Node and project paths. After moving a project or changing Node, check the assignments in Magpie. Resolve stale preview hooks there before retrying. Save any local runtime edits separately before updating.
+
+### Change interaction mode
+
+Users, agents and harnesses can issue the same commands at the project root.
+
+```sh
+npx @ztxtech/aion config
+npx @ztxtech/aion config mode interactive
+npx @ztxtech/aion config mode autonomous
+```
+
+`interactive` asks before key choices. The default, `autonomous`, continues within existing permissions. A change in `.aion/config.json` applies on the next event to sessions that inherit it. Send “I'm back” or `/aion interactive` by itself to change just this session. “I'm leaving” or `/aion auto` sets a session to autonomous. `/aion default` resumes inheritance.
+
+After setup you can run `node .aion/runtime/bin/aion.mjs config mode` offline. For a permanent `aion` command, use `npm install -g @ztxtech/aion` if the name is free, then run `aion config`. Using `npx` alone leaves your global commands unchanged.
+
+### Inside the harness
+
+| Event | Behavior |
+| --- | --- |
+| `SessionStart` | Repairs missing memory, reports the effective mode and points to the [host guide](docs/HOST.md). |
+| `UserPromptSubmit` | Applies session choices, recovers missed startup, ignores replayed choices with stable IDs and suggests up to two relevant checks. |
+| `PreToolUse` | Denies recognized native delegation tools exposed to the hook. Workers go through Orca. |
+| `Stop` | Requests continuation only for an active exploration bound to this autonomous session. Flags ties or repeated stalls and respects interruptions, open decisions and round limits. |
+
+The harness can import `.aion/runtime/scripts/index.mjs` on demand. Search and experiments use the host's tools. The module records comparisons across peers (BFS), deeper tests (DFS), backtracking and evidence. Recursive self-improvement (RSI) requires two independent improvements before recommending a change. Adoption requires separate authorization. For reviewed tasks, both independent critics must approve the same revision with current evidence and no outstanding work.
+
+### Research checks on demand
+
+A longer history might win simply because it excludes difficult early examples. When comparing windows, AION suggests scoring both on common forecast origins with one evaluator. For a fixed-origin forecast, it suggests changing hidden future targets and checking whether predictions change. Ordinary questions need no detailed guide. The hint itself makes no model calls, network requests or worker launches.
+
+```js
+import { selectChecks, guide } from "./.aion/runtime/scripts/index.mjs";
+const names = selectChecks("Compare baselines with different history lengths");
+const instructions = names.map(name => guide("checks", name));
+```
+
+When the host requests a worker, `dispatch` selects checks from its objective and focus. Supply `checks: ["forecast"]` to choose one explicitly or `checks: []` to omit them. `checkForecast` validates matrices and replays. `explore` can fix the metric, direction, sample and evaluator, then wait for evidence on ties. When reviews return objections, `handoff` preserves both sources. See the [host guide](docs/HOST.md) for examples and limits.
+
+`init` checks Magpie's export and project files. Actual events depend on host permissions and trust. Claude Code emitted all four events in an isolated test with scripted model responses. An untrusted Codex project disabled hooks. Trusted activation there remains unverified. Replay protection requires a stable `turn_id`, `prompt_id` or `event_id` within a session.
+
+In the source checkout, run `npm test` and `npm run test:magpie` for the [regression checks](.opencode/evals/regression-matrix.md). The following sections document the original OpenCode workflow.
+
 ## News
 
 **2026-08-07 — AION moves from a heavyweight fixed workflow to adaptive execution with aggressively compressed context.**
@@ -127,6 +185,8 @@ AION organizes work through named agents, native OpenCode skills, runtime protoc
 ---
 
 ## 🚀 Quick Start
+
+These steps use the original OpenCode launcher. For the npm package, see [Initialize a project](#initialize-a-project).
 
 ### 0. Prerequisites
 
@@ -398,6 +458,8 @@ Memory and git serve different purposes: memory handles abstract experience and 
 ---
 
 ## 📡 CLI Reference
+
+This section covers the original `cli.sh`. See [AION on Orca](#aion-on-orca) for `init` and `config`.
 
 `cli.sh` provides the public CLI entry point for OpenCode run or TUI execution with optional auto-continue.
 

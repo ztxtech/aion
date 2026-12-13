@@ -1,0 +1,42 @@
+{
+  "name": "@ztxtech/aion",
+  "version": "2.0.0",
+  "description": "Project settings and Magpie hooks for host-driven AION research with Orca",
+  "license": "MIT",
+  "repository": "github:ztxtech/aion",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "aion": "bin/aion.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:magpie": "node --test test/magpie.integration.mjs"
+  },
+  "files": [
+    "docs/HOST.md",
+    "bin/aion.mjs",
+    "scripts/index.mjs",
+    "scripts/hook.mjs",
+    "scripts/runtime.mjs",
+    "scripts/aion-session.mjs",
+    "scripts/magpie-sync.mjs",
+    "scripts/orca.mjs",
+    "scripts/guide.mjs",
+    "scripts/research-checks.mjs",
+    "scripts/forecast.mjs",
+    "scripts/review.mjs",
+    "scripts/explore.mjs",
+    "scripts/reflect.mjs",
+    ".opencode/agents/*.md",
+    ".opencode/memory/template/*.md",
+    ".opencode/protocols/*.md",
+    ".opencode/rules/core.md",
+    ".opencode/skills/*/SKILL.md",
+    "README.zh-CN.md"
+  ]
+}

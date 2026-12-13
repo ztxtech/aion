@@ -11,6 +11,64 @@
   <a href="README.zh-CN.md"><strong>简体中文</strong></a>
 </p>
 
+## 用 Orca 运行 AION
+
+**命令行只负责初始化项目和修改 AION 设置。** 你继续在常用的 Agent 或 Harness 里工作。何时读取协议、搜集证据、比较假设和安排审查，都由宿主决定。Orca 负责派发智能体。AION 只向 Magpie 注册四个项目 Hook。
+
+### 初始化项目
+
+需要 Node.js 20 或更高版本、npm、POSIX Shell，以及支持 `library project` 的 Magpie。如果 Magpie 命令不在 `PATH` 或 macOS 默认应用目录中，用 `MAGPIE_BIN` 指定可执行文件。在项目根目录运行以下命令。
+
+```sh
+npx @ztxtech/aion init --dry-run
+npx @ztxtech/aion init
+```
+
+第一条预览将注册的 Hook，不写入项目。第二条默认接入 Codex 和 Claude Code。也可以加 `--agents codex` 或 `--agents claude` 分别接入。重复初始化会补齐缺少的分配，保留已有研究记录、设置、指令和技能。AION 不向 Magpie 安装技能或写入指令。
+
+运行文件放在 `.aion/runtime/`，项目记忆放在 `.aion/memory/`。清空 npm 缓存后，Hook 仍能运行。Hook 使用 Node 和项目的绝对路径，移动项目或更换 Node 后请核对 Magpie 分配。遇到预览版 Hook 冲突时，先在 Magpie 处理旧配置。若手动改过运行文件，更新前请另存改动。
+
+### 修改交互模式
+
+用户、Agent 和 Harness 都可以在项目根目录执行相同的命令。
+
+```sh
+npx @ztxtech/aion config
+npx @ztxtech/aion config mode interactive
+npx @ztxtech/aion config mode autonomous
+```
+
+`interactive` 会在关键选择前询问。默认的 `autonomous` 在已有授权内自主推进。项目设置写入 `.aion/config.json`，继承该设置的会话从下一个事件起生效。单独发送“我回来了”或 `/aion interactive`，只把当前会话切到交互模式。发送“我要走了”或 `/aion auto` 切到自主模式。发送 `/aion default` 恢复跟随项目设置。
+
+初始化后可以离线运行 `node .aion/runtime/bin/aion.mjs config mode`。如果希望直接使用 `aion config`，先确认没有同名命令，再运行 `npm install -g @ztxtech/aion`。单独使用 `npx` 不会修改全局命令。
+
+### 宿主如何调用
+
+| 事件 | AION 的行为 |
+| --- | --- |
+| `SessionStart` | 补齐缺失的记忆文件，返回当前模式和[宿主指南](docs/HOST.md)的位置。 |
+| `UserPromptSubmit` | 处理会话选择，补上漏掉的初始化。按任务最多提示两项研究检查，稳定编号可防止重放旧的模式选择。 |
+| `PreToolUse` | 拦截宿主向 Hook 暴露且可识别的原生派发工具，统一通过 Orca 调度。 |
+| `Stop` | 仅在当前自主会话绑定了已激活的探索任务时请求继续。遇到同分或连续停滞时提示补证，遵守中断、待决事项和轮次限制。 |
+
+宿主按需加载 `.aion/runtime/scripts/index.mjs`，自行选择搜索和实验工具。模块记录同层比较（BFS）、深入验证（DFS）、回溯和证据。递归自我改进（RSI）需要两次独立试验均优于基线，才能建议采用，正式采用仍需授权。需要双审查的任务须由两位审查者核对同一版本，证据仍然有效且没有待处理事项，才能批准结束。
+
+### 何时补充研究检查
+
+例如，长窗口模型胜出，可能只是因为它少测了早期的难样本。对比长短窗口时，AION 会提醒宿主在共同预测起点上用同一评估器重算。固定起点的多步预测则建议改动不可见的未来真值，再看输出是否改变。普通问答无需加载这些细则。Hook 只给提示，不会因此启动模型、联网或派发任务。
+
+```js
+import { selectChecks, guide } from "./.aion/runtime/scripts/index.mjs";
+const names = selectChecks("对比长窗和短窗基线的回测成绩");
+const instructions = names.map(name => guide("checks", name));
+```
+
+宿主决定派发时，`dispatch` 根据任务目标和关注点选择检查，也可在任务包中指定 `checks: ["forecast"]` 或用 `checks: []` 关闭本次补充。`checkForecast` 可核验预测矩阵和复测结果。`explore` 可锁定指标、方向、样本和评估器，同分时等新证据。双审退回时，`handoff` 保留双方异议和来源。用法与边界见[宿主指南](docs/HOST.md)。
+
+`init` 会回读 Magpie 导出内容和项目文件。Hook 实际触发取决于宿主权限和信任设置。隔离测试中，Claude Code 在模拟模型响应下触发了四个事件。Codex 对未信任的项目停用了 Hook，受信任状态下的触发仍待验证。识别重放消息需要同一会话内至少有一个稳定的 `turn_id`、`prompt_id` 或 `event_id`。
+
+在源码仓库里运行 `npm test` 和 `npm run test:magpie` 可以复查[验收矩阵](.opencode/evals/regression-matrix.md)。下文保留原版 OpenCode 工作流程，方便对照。
+
 ## News
 
 **2026-08-07 — AION 从厚重的固定流程转向自适应执行，并极致压缩初始上下文。**
@@ -127,6 +185,8 @@ AION 通过专业化 agent、OpenCode 原生 skill、运行时协议、记忆文
 ---
 
 ## 🚀 快速开始
+
+这里介绍原版 OpenCode 启动方式。npm 包的用法请看[初始化项目](#初始化项目)。
 
 ### 0. 环境前提
 
@@ -398,6 +458,8 @@ AION 维护两套互补的追踪系统：
 ---
 
 ## 📡 CLI 参考
+
+本节说明原版 `cli.sh`。`init` 和 `config` 的用法请看[用 Orca 运行 AION](#用-orca-运行-aion)。
 
 `cli.sh` 提供公开 CLI 入口，用于 OpenCode 的 run 或 TUI 执行，并支持可选的自动续跑：
 
