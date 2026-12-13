@@ -40,6 +40,8 @@ Suppose a model performs better with 96 hours of history than with 24. The longe
 | What else could explain the gain? | Test competing hypotheses side by side (BFS), investigate the most promising one (DFS) and backtrack on conflicting evidence. |
 | Can another researcher verify it? | Save evidence in project memory. Ask two independent reviewers to check the same revision and carry both sets of objections forward. |
 
+See [how AION coordinates workers in Orca](https://ztxtech.github.io/aion/#orchestration), then [run a read-only worker](docs/HOST.md#run-one-worker-with-orca) to check which Magpie hooks AION registers and what `verified: true` confirms.
+
 ---
 
 ## Quick start
@@ -140,30 +142,11 @@ When the host requests a worker, `dispatch` selects checks from its objective an
 
 `init` checks Magpie's export and project files. Actual events depend on host permissions and trust. Claude Code emitted all four events in an isolated test with scripted model responses. An untrusted Codex project disabled hooks. Trusted activation there remains unverified. Replay protection requires a stable `turn_id`, `prompt_id` or `event_id` within a session.
 
-### Worked example · Forecast leakage
-
-With sales of **18, 20, 22**, adding two per day gives a two-day forecast of **24, 26**. Both predictions are due now. What happens if tomorrow's actual sales turn out to be 22?
-
-| Rule for day two | Calculation | Forecast |
-| --- | --- | --- |
-| Use today's prediction for tomorrow | 24 + 2 | **26** |
-| Read tomorrow's hidden sales | 22 + 2 | **24** |
-
-[Change the hidden observation](https://ztxtech.github.io/aion/#replay) or run the [Node.js example](example/forecast-replay.mjs) with no model or API key. The script changes 24 to 25, so the second prediction on the leaky path moves from 26 to 27.
-
-```sh
-git clone --depth 1 --branch Orca https://github.com/ztxtech/aion.git
-cd aion
-node example/forecast-replay.mjs
-```
-
-`fixedOriginReplay[1] changed sales` identifies the changed cell. In a real model, also check randomness and input alignment. A rolling forecast may use the observation once it arrives.
-
 ## Verify and contribute
 
-Run `npm test` in the checkout and `npm run test:magpie` with Magpie installed. The [regression matrix](.opencode/evals/regression-matrix.md#74-public-npm-release) covers the public npm package. The [host guide](docs/HOST.md) explains the 11 checks and how to choose them.
+Run `npm test` from the repository root and `npm run test:magpie` with Magpie installed. The [regression matrix](.opencode/evals/regression-matrix.md#74-public-npm-release) covers the public npm package. The [host guide](docs/HOST.md) explains the 11 checks and how to choose them.
 
-Have a backtest that looks convincing until one input changes? [Share a minimal, synthetic example](https://github.com/ztxtech/aion/issues/new). Include the forecast origin, what was visible and what changed. If AION helps you catch a mistake, a GitHub star helps other researchers find it.
+[Report an issue](https://github.com/ztxtech/aion/issues/new) with the AION version, the smallest steps that reproduce it and the result you expected. Remove private data and credentials before sharing. If AION helps your research, a GitHub star helps others find it.
 
 The OpenCode plugin and `aion-ts` remain on [master](https://github.com/ztxtech/aion/tree/master). For the exact source of the npm release, see [v2.0.0](https://github.com/ztxtech/aion/tree/v2.0.0).
 
@@ -314,7 +297,7 @@ Supports **Claude / OpenAI / Codex / Copilot / Gemini** and any compatible endpo
 
 ### 3. Add AION to Your Project
 
-For the original file-based workflow, use a separate checkout of the [historical source](https://github.com/ztxtech/aion/tree/b0ca149347650e7064bf65c7a5b200268fc33744). For the OpenCode plugin, follow the [plugin installation guide](https://github.com/ztxtech/aion/tree/master#readme).
+For the original file-based workflow, use a separate copy of the [historical source](https://github.com/ztxtech/aion/tree/b0ca149347650e7064bf65c7a5b200268fc33744). For the OpenCode plugin, follow the [plugin installation guide](https://github.com/ztxtech/aion/tree/master#readme).
 
 ### 4. Run
 

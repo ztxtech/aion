@@ -40,6 +40,8 @@
 | 还有哪些解释？ | 先并列检验几种假设（BFS），再深入验证最有希望的解释（DFS）。如果遇到反证，就回到上一个分支。 |
 | 别人能复核结论吗？ | 把证据保存在项目记忆里，让两位审查者独立检查同一版本。两边的异议都带到下一轮。 |
 
+先看 [AION 如何在 Orca 中调度智能体](https://ztxtech.github.io/aion/?lang=zh#orchestration)，再按[宿主指南派发一个只读任务](docs/HOST.md#run-one-worker-with-orca)，核对 AION 在 Magpie 注册了哪些 Hook，以及 `verified: true` 确认了什么。
+
 ---
 
 ## 快速开始
@@ -140,30 +142,11 @@ const instructions = names.map(name => guide("checks", name));
 
 `init` 会回读 Magpie 导出内容和项目文件。Hook 实际触发取决于宿主权限和信任设置。隔离测试中，Claude Code 在模拟模型响应下触发了四个事件。Codex 对未信任的项目停用了 Hook，受信任状态下的触发仍待验证。识别重放消息需要同一会话内至少有一个稳定的 `turn_id`、`prompt_id` 或 `event_id`。
 
-### 示例 · 预测时偷看了未来数据
-
-过去三天的销量是 **18、20、22**。假设每天多卖 2 件，今天要一次性给出未来两天的预测，结果就是 **24、26**。如果明天的真实销量只有 22 件，今天给出的后天预测应该变吗？
-
-| 后天的预测依据 | 计算 | 预测值 |
-| --- | --- | --- |
-| 今天对明天的预测 | 24 + 2 | **26** |
-| 偷看明天的真实销量 | 22 + 2 | **24** |
-
-可以[拖动滑块试一试](https://ztxtech.github.io/aion/#replay)，也可以运行 [Node.js 示例](example/forecast-replay.mjs)，无需模型和 API 密钥。脚本把明天的真值从 24 改成 25，只有偷看真值的那条路径把后天的预测从 26 改成了 27。
-
-```sh
-git clone --depth 1 --branch Orca https://github.com/ztxtech/aion.git
-cd aion
-node example/forecast-replay.mjs
-```
-
-`fixedOriginReplay[1] changed sales` 指出第二步销量预测发生变化。实际模型还要排查随机性和输入对齐。滚动预测允许在新观测到达后使用它。
-
 ## 验证和参与
 
 在源码仓库运行 `npm test`。安装 Magpie 后还可以运行 `npm run test:magpie`。[验收矩阵](.opencode/evals/regression-matrix.md#74-public-npm-release) 记录了 npm 回装结果，[宿主指南](docs/HOST.md) 列出了 11 类按需检查及使用方法。
 
-如果你也遇到过改一个输入就暴露问题的回测，欢迎[分享一个用模拟数据复现的最小例子](https://github.com/ztxtech/aion/issues/new)，写清预测起点、当时能看到的信息和变化的结果。如果 AION 帮你发现了问题，欢迎点个 Star，让更多研究者找到它。
+遇到问题时，欢迎[提交反馈](https://github.com/ztxtech/aion/issues/new)，附上 AION 版本、最短复现步骤和预期结果。分享前请移除私有数据和凭据。如果 AION 对你的研究有帮助，欢迎点个 Star，让更多研究者找到它。
 
 OpenCode 插件和 `aion-ts` 仍保留在 [master 分支](https://github.com/ztxtech/aion/tree/master)。npm 发布包对应的源码见 [v2.0.0 标签](https://github.com/ztxtech/aion/tree/v2.0.0)。
 

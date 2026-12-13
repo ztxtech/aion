@@ -44,20 +44,26 @@ Check `result.worktree.path` against the project root. Pick an ID from `result.a
 
 ### Dispatch and inspect the result
 
-This example launches one real worker and may consume model quota. In the coordinator's project terminal, run `node` and enter these blocks in the same Node session. If you cloned AION itself and skipped `init`, import `./scripts/index.mjs` instead. The sample Pi model and effort are one tested combination. Use a combination from your own catalog.
+This example launches one real Pi worker to audit AION's hook registration code and may consume model quota. Check the model and effort against your catalog first. In the coordinator's project terminal, run `node` and enter both blocks in the same Node session.
 
 ```js
-const aion = await import("./.aion/runtime/scripts/index.mjs")
+const { existsSync } = await import("node:fs")
+const scripts = existsSync(".aion/runtime/scripts/index.mjs") ? ".aion/runtime/scripts" : "scripts"
+const aion = await import(`./${scripts}/index.mjs`)
 const choice = { agent: "pi", model: "magpie/codex/gpt-6.3-astra", effort: "low" }
 const packet = {
-  task_id: "forecast-replay-audit",
+  task_id: "hook-contract-audit",
   role: "worker",
-  objective: "Check how a fixed-origin forecast replay detects a changed value.",
+  objective: "Explain what AION verifies when registering project hooks with Magpie.",
   focus: [
-    "Read .aion/runtime/scripts/forecast.mjs or, in the AION repository, scripts/forecast.mjs.",
-    "For sales, compare [[24],[26]] with [[24],[24]]. Which cell changed? Cite the file you inspected."
+    `Read only ${scripts}/magpie-sync.mjs and cite that project-relative path in evidence.`,
+    "List the four host event names and explain why verified can be true while hookActivation is unverified."
   ],
-  constraints: ["Read only. Do not edit files, use the network or launch more workers."],
+  constraints: [
+    "Read source only. Do not access private files or live configuration.",
+    "Do not run the module, invoke Magpie, edit files, use the network or launch workers."
+  ],
+  checks: [],
   output: "reportback",
   validity: "valid"
 }
@@ -78,7 +84,9 @@ Keep the `dispatchId`. Run the next block as often as needed, without submitting
 }
 ```
 
-Compare `launch` with `choice`. A successful execution can still report `partial` or `blocked`. For this example, check that the worker names the second row (`fixedOriginReplay[1]`), the `sales` variable and the change from 26 to 24. Open the cited file to verify the explanation. The receipt is stored under `.aion/memory/<dispatchId>.json` and the event sequence in `.aion/trace.md`.
+Compare `launch` with `choice` and check the report status. A successful execution can still report `partial` or `blocked`. Open the cited `magpie-sync.mjs` and compare its `events` map with the worker's list of `SessionStart`, `UserPromptSubmit`, `PreToolUse` and `Stop`. The return value `verified: true` confirms registration against project files and the Magpie export. `hookActivation: "unverified"` means delivery still needs a check in a trusted host session.
+
+AION stores the receipt in `.aion/memory/<dispatchId>.json` and the event sequence in `.aion/trace.md`.
 
 | Symptom | What to check |
 | --- | --- |

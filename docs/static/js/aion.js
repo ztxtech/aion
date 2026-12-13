@@ -1,20 +1,51 @@
 window.HELP_IMPROVE_VIDEOJS = false;
 
-const hiddenValue = document.getElementById('hidden-value');
+const researchGuide = document.getElementById('orchestration');
+const languageButton = document.getElementById('guide-language');
 
-function replayForecast() {
-    const actual = hiddenValue.valueAsNumber;
-    const second = actual + 2;
-    document.getElementById('actual').textContent = actual;
-    document.getElementById('leaked').textContent = second;
-    document.getElementById('replay-status').textContent = second === 26
-        ? 'Both rules give 24 + 2 = 26 because the hidden value matches the prediction. Try another value to expose the leak.'
-        : `At step 2, the fixed rule gives 24 + 2 = 26. The leaky rule uses the hidden value and gives ${actual} + 2 = ${second}.`;
+function setGuideLanguage(chinese) {
+    researchGuide.lang = chinese ? 'zh-CN' : 'en';
+    languageButton.textContent = chinese ? 'English' : '简体中文';
+    languageButton.setAttribute('aria-label', chinese ? 'Read the guide in English' : '用简体中文阅读指南');
 }
 
-hiddenValue.addEventListener('input', replayForecast);
-replayForecast();
-document.getElementById('replay-control').hidden = false;
+setGuideLanguage(new URLSearchParams(location.search).get('lang') === 'zh');
+languageButton.hidden = false;
+languageButton.addEventListener('click', () => {
+    const chinese = researchGuide.lang === 'en';
+    setGuideLanguage(chinese);
+    const url = new URL(location.href);
+    if (chinese) url.searchParams.set('lang', 'zh');
+    else url.searchParams.delete('lang');
+    history.replaceState(history.state, '', url);
+});
+
+for (const code of researchGuide.querySelectorAll('pre > code')) {
+    const tools = document.createElement('span');
+    tools.className = 'code-tools';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-live', 'polite');
+    const label = () => {
+        button.textContent = researchGuide.lang === 'en' ? 'Copy' : '复制';
+    };
+    label();
+    languageButton.addEventListener('click', label);
+    tools.append(code.dataset.runtime || 'Shell', button);
+    code.before(tools);
+    let reset;
+    button.addEventListener('click', async () => {
+        clearTimeout(reset);
+        try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = researchGuide.lang === 'en' ? 'Copied' : '已复制';
+        } catch {
+            window.getSelection().selectAllChildren(code);
+            button.textContent = researchGuide.lang === 'en' ? 'Copy manually' : '请手动复制';
+        }
+        reset = setTimeout(label, 2200);
+    });
+}
 
 // Copy BibTeX to clipboard
 function copyBibTeX() {
