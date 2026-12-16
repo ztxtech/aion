@@ -1,0 +1,48 @@
+title: "[General]: "
+body:
+  - type: textarea
+    id: topic
+    attributes:
+      label: Topic
+      description: What would you like to discuss?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Give the background, experience, or observations that frame the topic.
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Feedback requested
+      description: What kind of input, perspective, or decision are you looking for?
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Link related discussions, issues, documentation, or external material.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI or setup
+        - Host hooks
+        - Research scripts or guides
+        - Magpie integration
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing discussions before posting.
+          required: true
+        - label: This post and any examples contain no credentials, tokens, private data, or other sensitive information.
+          required: true
