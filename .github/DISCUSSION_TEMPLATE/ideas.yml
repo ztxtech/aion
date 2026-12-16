@@ -1,0 +1,53 @@
+title: "[Idea]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: What is missing, difficult, or worth improving?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired user outcome
+      description: What should become possible or easier for users?
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Example workflow
+      description: Walk through how the idea would be used in practice.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and tradeoffs
+      description: Describe other approaches, workarounds, and the tradeoffs you see.
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Link related discussions, issues, documentation, or prior art.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI or setup
+        - Host hooks
+        - Research scripts or guides
+        - Magpie integration
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing discussions and issues before posting.
+          required: true
+        - label: This post and any examples contain no credentials, tokens, private data, or other sensitive information.
+          required: true

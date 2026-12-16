@@ -1,0 +1,61 @@
+title: "[Announcement]: "
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What is being announced?
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact and required action
+      description: Who is affected, and what should readers do? Write "No action required" if none.
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      description: Choose the current status of the announced change or event.
+      options:
+        - Planned
+        - In progress
+        - Released
+        - Deprecated
+        - Archived
+    validations:
+      required: true
+  - type: textarea
+    id: next-steps
+    attributes:
+      label: Next steps
+      description: Describe upcoming work, timelines, or follow-up items.
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: Link releases, pull requests, issues, documentation, or related discussions.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI or setup
+        - Host hooks
+        - Research scripts or guides
+        - Magpie integration
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: This post and any examples contain no credentials, tokens, private data, or other sensitive information.
+          required: true
+        - label: I searched existing discussions before posting.
+          required: true

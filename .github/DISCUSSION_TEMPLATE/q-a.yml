@@ -1,0 +1,63 @@
+title: "[Q&A]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask a question about using, configuring, or extending AION.
+
+        Reproducible defects belong in a [bug report](https://github.com/ztxtech/aion/issues/new/choose). Report security issues privately through [GitHub private vulnerability reporting](https://github.com/ztxtech/aion/security/advisories/new).
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What are you trying to accomplish?
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Exact behavior or error
+      description: What happens now? Include the exact error message or unexpected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal example or command
+      description: Provide the smallest command, configuration, or code that shows the situation.
+      render: shell
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried?
+      description: List the steps, workarounds, or documentation you already checked.
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      description: AION version or commit SHA, Node.js version, operating system, host, and mode if relevant.
+      placeholder: AION 2.0.0, Node.js 22, macOS, Orca, autonomous mode
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI or setup
+        - Host hooks
+        - Research scripts or guides
+        - Magpie integration
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing discussions and issues before asking.
+          required: true
+        - label: This post and any examples contain no credentials, tokens, private data, or other sensitive information.
+          required: true

@@ -1,0 +1,63 @@
+title: "[Show and tell]: "
+body:
+  - type: textarea
+    id: built
+    attributes:
+      label: What did you build?
+      description: Describe the workflow, integration, guide, or research tool you created.
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method and assumptions
+      description: Explain how it works and any assumptions or limitations behind it.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Representative result or takeaway
+      description: Share a concrete result, lesson, or comparison that shows what it achieves.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Provide the steps needed to try it yourself.
+      render: shell
+  - type: input
+    id: link
+    attributes:
+      label: Public link
+      description: Link to a public repository, gist, demo, or write-up, if available.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: AION version or commit SHA, Node.js version, operating system, and host if relevant.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI or setup
+        - Host hooks
+        - Research scripts or guides
+        - Magpie integration
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: This post and any examples contain no credentials, tokens, private data, or other sensitive information.
+          required: true
+        - label: I have permission to share the linked material.
+          required: true
+        - label: I searched existing discussions before posting.
+          required: true
