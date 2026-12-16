@@ -1,0 +1,66 @@
+name: Bug report
+description: Report a problem with the AION CLI, host hooks, guides, or runtime scripts.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Remove credentials, tokens, and private data from logs before posting.
+  - type: input
+    id: version
+    attributes:
+      label: AION version
+      description: Output of `aion --version` or `node bin/aion.mjs --version`, or the commit SHA.
+      placeholder: 2.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI or setup
+        - Host hooks
+        - Research scripts or guides
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Provide the smallest steps that reproduce the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include error output and exit codes. Remove secrets and private data.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Node.js version, operating system, host (Orca, Claude Code, Codex, other), and AION mode if relevant.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and discussions before opening this report.
+          required: true
+        - label: I removed secrets, credentials, and private data from this report.
+          required: true
