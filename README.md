@@ -24,6 +24,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-D97706" alt="MIT license"></a>
   <a href="https://github.com/ztxtech/aion/commits/Orca/"><img src="https://img.shields.io/github/last-commit/ztxtech/aion/Orca?color=475569" alt="Last commit on Orca"></a>
   <a href="https://github.com/ztxtech/aion/stargazers"><img src="https://img.shields.io/github/stars/ztxtech/aion?style=social" alt="GitHub stars"></a>
+  <a href="https://github.com/NipunaRanasinghe/awesome-ai-agents/blob/main/EMERGING.md"><img src="https://img.shields.io/badge/Emerging_in-Awesome_AI_Agents-0969da" alt="Emerging in Awesome AI Agents" /></a>
 </p>
 
 **AION** helps AI agents investigate time-series questions, run experiments and review the evidence behind a conclusion. What was observable at each forecast origin? Did the models see the same evaluation samples? Which hypotheses still need testing? AION brings these checks into the experiment.
